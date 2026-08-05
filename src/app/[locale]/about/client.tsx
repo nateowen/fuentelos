@@ -20,19 +20,19 @@ const TEAM = [
     headshot: "/headshots/rosa.jpg",
   },
   {
-    name: "Karen Gudmundson",
-    roleKey: "roleBizDev",
-    headshot: "/headshots/Karen Gudmundson Headshot.jpg",
-  },
-  {
     name: "Sofia Stewart",
     roleKey: "roleSocialMedia",
     headshot: "/headshots/sofia.jpg",
   },
   {
-    name: "Nate Owen",
-    roleKey: "roleCto",
-    headshot: "/headshots/nate.jpg",
+    name: "Karen Gudmundson",
+    roleKey: "roleBizDev",
+    headshot: "/headshots/Karen Gudmundson Headshot.jpg",
+  },
+  {
+    name: "Jose Luis de la Fuente",
+    roleKey: "roleBizDev",
+    headshot: "/headshots/jose-luis.JPG",
   },
 ] as const;
 
