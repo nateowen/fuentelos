@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import MissionSlideshow from "@/components/MissionSlideshow";
 import ParallaxCollage from "@/components/ParallaxCollage";
 import ParallaxCollageMobile from "@/components/ParallaxCollageMobile";
+import BrandText from "@/components/BrandText";
 
 export default function Home() {
   const t = useTranslations("Home");
@@ -20,7 +21,7 @@ export default function Home() {
             </div>
             <div className="flex-1 text-center">
               <h1 className="font-fisterra text-4xl sm:text-5xl md:text-6xl text-blue mb-2 px-2">
-                {t("heroTitle")}
+                <BrandText text={t("heroTitle")} />
               </h1>
             </div>
             <div className="hidden md:block">

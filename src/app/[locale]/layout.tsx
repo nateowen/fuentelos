@@ -55,7 +55,7 @@ export async function generateMetadata({
   return {
     title: {
       default: t("homeTitle"),
-      template: "%s | Fuentelo's",
+      template: "%s | Fuentelo's™",
     },
     description: t("homeDescription"),
     keywords: keywordsByLocale[locale] ?? keywordsByLocale.en,
@@ -83,7 +83,7 @@ export async function generateMetadata({
         locale === routing.defaultLocale
           ? "https://fuentelos.com"
           : `https://fuentelos.com/${locale}`,
-      siteName: "Fuentelo's",
+      siteName: "Fuentelo's™",
       title: t("homeTitle"),
       description: t("homeDescription"),
       images: [
@@ -91,7 +91,7 @@ export async function generateMetadata({
           url: "/labels/White.png",
           width: 1200,
           height: 630,
-          alt: "Fuentelo's Premium Sparkling Grape Juice",
+          alt: "Fuentelo's™ Premium Sparkling Grape Juice",
         },
       ],
     },

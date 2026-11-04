@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useTranslations } from "next-intl";
+import BrandText from "@/components/BrandText";
 
 const TEAM = [
   {
@@ -45,7 +46,7 @@ export default function AboutClient() {
         <div className="max-w-6xl mx-auto px-4 pb-6 md:pb-12 relative z-10">
           <div className="flex flex-col items-start mb-8 md:mb-10">
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-fisterra text-center md:text-left text-blue mb-2">
-              {t("title")}
+              <BrandText text={t("title")} />
             </h1>
             <p className="text-sm md:text-base text-light-blue text-center md:text-left mb-3">
               {t("intro")}

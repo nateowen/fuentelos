@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import BrandText from "@/components/BrandText";
 
 const LanguageSwitcher = ({ onNavigate }: { onNavigate?: () => void }) => {
   const pathname = usePathname();
@@ -77,7 +78,7 @@ const Navigation = () => {
             href="/"
             className="font-fisterra text-3xl lg:text-4xl text-neutral transition-colors"
           >
-            Fuentelo&apos;s
+            <BrandText text="Fuentelo's™" />
           </Link>
 
           {/* Navigation Items */}
@@ -114,7 +115,7 @@ const Navigation = () => {
             href="/"
             className="font-fisterra text-2xl text-neutral transition-colors"
           >
-            Fuentelo&apos;s
+            <BrandText text="Fuentelo's™" />
           </Link>
 
           {/* Hamburger Icon */}

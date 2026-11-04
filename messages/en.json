@@ -16,15 +16,15 @@
     "beverages": "Beverages",
     "blog": "Blog",
     "instagram": "Instagram",
-    "rights": "©2025 Fuentelo's Premier. All rights reserved."
+    "rights": "©2025 Fuentelo's™ Premier. All rights reserved."
   },
   "Home": {
-    "heroTitle": "Celebrate Every Moment with Fuentelo's Premier",
+    "heroTitle": "Celebrate Every Moment with Fuentelo's™ Premier",
     "whiteLabelAlt": "White Label",
     "roseLabelAlt": "Rose Label",
     "missionTitle": "OUR MISSION",
     "missionLead": "To help people celebrate life's most joyous moments.",
-    "missionBody": "Fuentelo's isn't just about taste—it's about creating lasting memories and bringing people together for moments that matter.",
+    "missionBody": "Fuentelo's™ isn't just about taste—it's about creating lasting memories and bringing people together for moments that matter.",
     "processTitle": "OUR PROCESS",
     "harvestTitle": "Harvest",
     "harvestBody": "Harvesting begins when our Tempranillo and Airén grapes reach peak ripeness, typically in late summer. Timing is crucial—each grape is handpicked at the ideal moment to ensure vibrant flavor and balanced acidity. Early morning harvesting preserves freshness and prevents unwanted fermentation. This careful attention to detail sets the foundation for the crisp, clean character of our non-alcoholic sparkling grape juice.",
@@ -33,10 +33,10 @@
     "carbonateTitle": "Carbonate & Bottle",
     "carbonateBody": "After juicing, the pure grape juices are delicately carbonated to create a fine, refreshing sparkle. We add just 20% purified water to balance sweetness and enhance drinkability without diluting the natural flavors. The beverage is then bottled under pressure in elegant glass bottles to preserve its effervescence and freshness—ensuring every sip is as crisp and celebratory as the moment it was sealed.",
     "joysTitle": "THE JOYS OF CHOOSING NON-ALCOHOLIC BEVERAGES",
-    "joysBody": "Opting for non-alcoholic beverages like Fuentelo's sparkling grape juice promotes a healthier lifestyle while ensuring everyone can join in the celebration. Perfect for all ages, our drink allows you to savor the moment without the effects of alcohol."
+    "joysBody": "Opting for non-alcoholic beverages like Fuentelo's™ sparkling grape juice promotes a healthier lifestyle while ensuring everyone can join in the celebration. Perfect for all ages, our drink allows you to savor the moment without the effects of alcohol."
   },
   "About": {
-    "title": "Discover the values of Fuentelo's Sparkling Grape Juice",
+    "title": "Discover the values of Fuentelo's™ Sparkling Grape Juice",
     "intro": "Rooted in Spain's winemaking heritage, we craft premium sparkling grape juice that turns everyday moments into celebrations—honoring the past, celebrating the present, and inspiring the future.",
     "valueCelebrationTitle": "Celebration",
     "valueCelebrationBody": "Our drinks are made to elevate life's moments, turning everyday gatherings into unforgettable occasions.",
@@ -53,9 +53,9 @@
     "legacyP2Mosto": "mosto",
     "legacyP2Post": "—a naturally sweet, sparkling grape juice made fresh at the local winery. Its vibrant flavor and purity instantly transported us, connecting us to something deeper: our roots, and the memory of our beloved grandfather, Nemesio.",
     "legacyP3": "Born in 1933 in La Alberca de Záncara, Abuelo Nemesio was a farmer devoted to his vineyards and family. Though he wasn't much of a wine drinker, he cherished mosto—sharing it with loved ones during the grape harvest, a time of unity and gratitude. His values of hard work, togetherness, and love for the land inspire everything we do.",
-    "legacyP4": "Fuentelo's is our tribute to him. We craft our sparkling grape juices from the very grapes he once tended—Airén and Tempranillo varieties grown in La Mancha. More than a beverage, Fuentelo's is a celebration of legacy, family, and the joyful spirit of Spanish life.",
+    "legacyP4": "Fuentelo's™ is our tribute to him. We craft our sparkling grape juices from the very grapes he once tended—Airén and Tempranillo varieties grown in La Mancha. More than a beverage, Fuentelo's™ is a celebration of legacy, family, and the joyful spirit of Spanish life.",
     "essenceTitle": "THE ESSENCE OF CASTILLA-LA MANCHA IN EVERY SIP",
-    "essenceBody": "Experience the essence of Castilla-La Mancha with every sip of Fuentelo's Sparkling Grape Juice — a region where sun-drenched vineyards stretch across the Spanish horizon and tradition runs deep in the soil. Crafted from hand-selected grapes grown in this historic heartland, each bottle captures the vibrant spirit, natural sweetness, and refined character of the land. It's more than a drink — it's a celebration of culture, heritage, and the rich terroir of La Mancha in sparkling form.",
+    "essenceBody": "Experience the essence of Castilla-La Mancha with every sip of Fuentelo's™ Sparkling Grape Juice — a region where sun-drenched vineyards stretch across the Spanish horizon and tradition runs deep in the soil. Crafted from hand-selected grapes grown in this historic heartland, each bottle captures the vibrant spirit, natural sweetness, and refined character of the land. It's more than a drink — it's a celebration of culture, heritage, and the rich terroir of La Mancha in sparkling form.",
     "essenceImageAlt": "Vineyard",
     "teamTitle": "OUR TEAM",
     "roleFounderCeo": "Founder & CEO",
@@ -70,11 +70,11 @@
     "title": "Meet the Flavors!",
     "roseHeading": "ROSÉ",
     "roseLabelAlt": "Rosé Label",
-    "roseBlurb1": "Fuentelo's Rosé captures the vibrant essence of Spain's Tempranillo grape with its deep rose color releasing bright aromas of ripe strawberries, red cherries, and pomegranate, laced with hints of hibiscus and rose.",
+    "roseBlurb1": "Fuentelo's™ Rosé captures the vibrant essence of Spain's Tempranillo grape with its deep rose color releasing bright aromas of ripe strawberries, red cherries, and pomegranate, laced with hints of hibiscus and rose.",
     "roseBlurb2": "Each sip bursts with juicy red berries, softened by a velvety texture and subtle notes of wild raspberry and honeyed grape.",
     "whiteHeading": "WHITE",
     "whiteLabelAlt": "White Label",
-    "whiteBlurb1": "Fuentelo's White captures the vibrant essence of Spain's Airén grape with its bright color releasing aromas of fresh apple, pear, and white peach, laced with hints of citrus blossom and honey.",
+    "whiteBlurb1": "Fuentelo's™ White captures the vibrant essence of Spain's Airén grape with its bright color releasing aromas of fresh apple, pear, and white peach, laced with hints of citrus blossom and honey.",
     "whiteBlurb2": "Each sip bursts with crisp orchard fruit, softened by a silky texture and subtle notes of wildflower and golden raisin.",
     "factJuice": "80% Juice",
     "factCarbonateWater": "20% Carbonate Water",
@@ -90,20 +90,20 @@
     "factNotConcentrate": "Not From Concentrate",
     "factSparkle": "100% SPARKLE!",
     "pairingsTitle": "PERFECT PAIRINGS",
-    "pairingsBody": "Discover the perfect accompaniments for your Fuentelo's experience. From artisanal cheeses to fresh fruits, these pairings enhance every sip."
+    "pairingsBody": "Discover the perfect accompaniments for your Fuentelo's™ experience. From artisanal cheeses to fresh fruits, these pairings enhance every sip."
   },
   "Blog": {
     "title": "Stories & Celebrations",
     "readMore": "Read More"
   },
   "Metadata": {
-    "homeTitle": "Fuentelo's | Premium Non-Alcoholic Sparkling Grape Juice",
-    "homeDescription": "Celebrate every moment with Fuentelo's premium non-alcoholic sparkling grape juice. Made from Spanish Tempranillo and Airén grapes, perfect for celebrations, gatherings, and special occasions. 100% natural, zero added sugars.",
+    "homeTitle": "Fuentelo's™ | Premium Non-Alcoholic Sparkling Grape Juice",
+    "homeDescription": "Celebrate every moment with Fuentelo's™ premium non-alcoholic sparkling grape juice. Made from Spanish Tempranillo and Airén grapes, perfect for celebrations, gatherings, and special occasions. 100% natural, zero added sugars.",
     "aboutTitle": "About Us | Our Spanish Heritage & Legacy",
-    "aboutDescription": "Discover Fuentelo's story rooted in Spain's winemaking heritage. Learn about our family legacy, Castilla-La Mancha vineyards, and commitment to crafting premium non-alcoholic sparkling grape juice.",
-    "beveragesTitle": "Beverages | Fuentelo's Sparkling Grape Juice",
-    "beveragesDescription": "Explore Fuentelo's premium non-alcoholic sparkling grape juices: Rosé from Tempranillo grapes and White from Airén grapes. 100% natural, zero added sugars, perfect for celebrations.",
-    "blogTitle": "Blog | Fuentelo's",
-    "blogDescription": "Discover celebration ideas, serving suggestions, Spanish heritage stories, and recipes featuring Fuentelo's premium non-alcoholic sparkling grape juice."
+    "aboutDescription": "Discover Fuentelo's™ story rooted in Spain's winemaking heritage. Learn about our family legacy, Castilla-La Mancha vineyards, and commitment to crafting premium non-alcoholic sparkling grape juice.",
+    "beveragesTitle": "Beverages | Fuentelo's™ Sparkling Grape Juice",
+    "beveragesDescription": "Explore Fuentelo's™ premium non-alcoholic sparkling grape juices: Rosé from Tempranillo grapes and White from Airén grapes. 100% natural, zero added sugars, perfect for celebrations.",
+    "blogTitle": "Blog | Fuentelo's™",
+    "blogDescription": "Discover celebration ideas, serving suggestions, Spanish heritage stories, and recipes featuring Fuentelo's™ premium non-alcoholic sparkling grape juice."
   }
 }

@@ -1,6 +1,7 @@
 import { FaInstagram } from "react-icons/fa";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import BrandText from "@/components/BrandText";
 
 export default function Footer() {
   const t = useTranslations("Footer");
@@ -9,7 +10,7 @@ export default function Footer() {
     <footer className="w-full flex justify-center bg-neutral pt-8 px-8 border-t border-green">
       <div className="w-full max-w-6xl bg-neutral/40 px-6 py-6 flex flex-col items-center justify-between h-fit md:h-50">
         <div className="w-full flex flex-col md:flex-row items-center justify-between gap-8 pb-6 md:gap-0 md:pb-0">
-          <div className="font-fisterra text-2xl text-blue">FUENTELO&apos;S</div>
+          <div className="font-fisterra text-2xl text-blue"><BrandText text="FUENTELO'S™" /></div>
           <nav className="flex gap-8 md:gap-12 text-blue text-base font-medium">
             <Link href="/" className="hover:text-rose transition-colors uppercase">{t("home")}</Link>
             <Link href="/about" className="hover:text-rose transition-colors uppercase">{t("about")}</Link>

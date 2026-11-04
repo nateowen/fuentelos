@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import BrandText from "@/components/BrandText";
 
 export async function generateMetadata({
   params,
@@ -22,8 +23,8 @@ export async function generateMetadata({
 const blogPosts = [
   {
     id: 1,
-    title: "5 Perfect Occasions for Fuentelo's Sparkling Grape Juice",
-    excerpt: "From intimate gatherings to grand celebrations, discover the perfect moments to uncork Fuentelo's premium non-alcoholic sparkling grape juice.",
+    title: "5 Perfect Occasions for Fuentelo's™ Sparkling Grape Juice",
+    excerpt: "From intimate gatherings to grand celebrations, discover the perfect moments to uncork Fuentelo's™ premium non-alcoholic sparkling grape juice.",
     date: "2024-01-15",
     category: "Celebrations",
     slug: "perfect-occasions-sparkling-grape-juice"
@@ -39,7 +40,7 @@ const blogPosts = [
   {
     id: 3,
     title: "Serving Suggestions: Elevate Your Next Gathering",
-    excerpt: "Creative ways to serve and present Fuentelo's sparkling grape juice for an unforgettable celebration experience.",
+    excerpt: "Creative ways to serve and present Fuentelo's™ sparkling grape juice for an unforgettable celebration experience.",
     date: "2024-01-05",
     category: "Serving",
     slug: "serving-suggestions-elevate-gathering"
@@ -72,7 +73,7 @@ export default async function Blog({
                   <time className="text-sm text-light-blue">{new Date(post.date).toLocaleDateString(dateLocale)}</time>
                 </div>
                 <h2 className="text-xl font-fisterra text-neutral mb-2">
-                  {post.title}
+                  <BrandText text={post.title} />
                 </h2>
                 <p className="text-sm text-green/80 mb-4 line-clamp-3">
                   {post.excerpt}
