@@ -81,14 +81,16 @@ export default function Hero() {
           {[...STRIP, ...STRIP].map((img, i) => (
             <div
               key={i}
-              className="relative shrink-0 mr-1.5 h-[clamp(15rem,28vw,26rem)]"
+              // On phones the strip grows so the hero fills the screen: 26.5rem is
+              // roughly the height of everything else in the hero.
+              className="relative shrink-0 mr-1.5 h-[clamp(15rem,calc(100svh-26.5rem),28rem)] md:h-[clamp(15rem,28vw,26rem)]"
               style={{ aspectRatio: img.ratio }}
             >
               <Image
                 src={img.src}
                 alt=""
                 fill
-                sizes="(min-width: 768px) 20vw, 50vw"
+                sizes="(min-width: 768px) 20vw, 80vw"
                 className="object-cover"
                 priority={i < 5}
               />

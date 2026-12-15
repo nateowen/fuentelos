@@ -15,7 +15,7 @@ export default function Home() {
     <div className="flex flex-col">
       <Hero />
 
-      <div className="mt-20 md:mt-32">
+      <div className="mt-6 md:mt-32">
         <MissionScroller />
       </div>
 
