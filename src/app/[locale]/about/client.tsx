@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import BrandText from "@/components/BrandText";
 import Reveal from "@/components/Reveal";
 import ExpandingImage from "@/components/ExpandingImage";
+import ContactForm from "@/components/ContactForm";
 
 const TEAM = [
   {
@@ -44,6 +45,22 @@ const TEAM = [
   },
 ] as const;
 
+// The country name is the label above each one, so it isn't repeated in the address.
+const OFFICES = [
+  {
+    labelKey: "us",
+    phone: "801 500 5094",
+    tel: "tel:+18015005094",
+    address: ["290 West 1310 North", "Orem, UT 84057"],
+  },
+  {
+    labelKey: "spain",
+    phone: "658 151 639",
+    tel: "tel:+34658151639",
+    address: ["Cl. de Ayala, 59, 2b", "Salamanca, 28001 Madrid"],
+  },
+] as const;
+
 const VALUES = [
   { title: "valueCelebrationTitle", body: "valueCelebrationBody", color: "rose" },
   { title: "valueExcellenceTitle", body: "valueExcellenceBody", color: "white-grape" },
@@ -63,6 +80,7 @@ const sectionTitle = "font-fisterra text-blue leading-[0.95] text-[clamp(2.25rem
 
 export default function AboutClient() {
   const t = useTranslations("About");
+  const tc = useTranslations("Contact");
   return (
     <div className="flex flex-col">
       {/* Header */}
@@ -70,7 +88,7 @@ export default function AboutClient() {
         <div className="site-grid gap-y-6 md:items-baseline-last">
           <Reveal className="col-span-4 md:col-span-6">
             <h1 className="font-fisterra text-blue leading-[0.88] text-[clamp(2.75rem,6.2vw,6.25rem)]">
-              <BrandText text={t("title")} />
+              {t("title")}
             </h1>
           </Reveal>
           <Reveal delay={0.15} className="col-span-4 md:col-span-2">
@@ -100,7 +118,7 @@ export default function AboutClient() {
         <ExpandingImage
           src="/images/Abuelos.jpg"
           alt={t("legacyImageAlt")}
-          imageClassName="object-cover object-[50%_30%]"
+          imageClassName="object-cover object-top"
         />
         <div className="site-grid mt-10 md:mt-16 gap-y-6">
           <Reveal className="col-span-4">
@@ -170,14 +188,30 @@ export default function AboutClient() {
 
       {/* Contact */}
       <section id="contact" className="pt-24 md:pt-40 scroll-mt-24">
-        <div className="site-grid gap-y-4 md:items-baseline-last">
-          <Reveal className="col-span-4">
-            <h2 className={sectionTitle}>{t("contactTitle")}</h2>
-          </Reveal>
-          <Reveal delay={0.15} className="col-span-4 md:text-right">
-            <a href="tel:+18015005094" className="font-fisterra text-blue text-3xl md:text-4xl hover:text-rose transition-colors">
-              801.500.5094
-            </a>
+        <div className="site-grid gap-y-12">
+          <div className="col-span-4 md:col-span-3 flex flex-col gap-8 md:gap-12">
+            <Reveal>
+              <h2 className={sectionTitle}>{t("contactTitle")}</h2>
+            </Reveal>
+            {OFFICES.map((office, i) => (
+              <Reveal key={office.labelKey} delay={0.1 + i * 0.08}>
+                <h3 className="text-sm uppercase tracking-wide text-light-blue">{tc(office.labelKey)}</h3>
+                <a
+                  href={office.tel}
+                  className="mt-2 inline-block font-fisterra text-blue text-3xl md:text-4xl leading-none hover:text-rose transition-colors"
+                >
+                  {office.phone}
+                </a>
+                <address className="mt-2 not-italic text-sm md:text-base leading-snug text-light-blue">
+                  {office.address.map((line) => (
+                    <span key={line} className="block">{line}</span>
+                  ))}
+                </address>
+              </Reveal>
+            ))}
+          </div>
+          <Reveal delay={0.15} className="col-span-4 md:col-start-5">
+            <ContactForm />
           </Reveal>
         </div>
       </section>

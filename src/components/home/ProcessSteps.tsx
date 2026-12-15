@@ -74,7 +74,7 @@ function Card({ step, index, active }: { step: Step; index: number; active: bool
             further nudge down (measured: 0.37em) to line up with the rest. */}
         <span className="shrink-0 mt-[0.37em] font-fisterra text-3xl leading-none [text-box:trim-both_cap_alphabetic]">{index + 1}.</span>
         {/* Scales with screen height so the longer Spanish copy still fits on short laptop screens. */}
-        <p className="text-[clamp(0.8125rem,1.65vh,0.95rem)] leading-snug [text-box:trim-both_cap_alphabetic]">{t(step.body)}</p>
+        <p className="text-[clamp(0.8125rem,1.65vh,0.95rem)] leading-snug [@media(max-height:750px)]:leading-tight [text-box:trim-both_cap_alphabetic]">{t(step.body)}</p>
       </motion.div>
 
       {/* Photo (open only) */}
@@ -123,9 +123,9 @@ function PinnedSteps() {
   return (
     <section ref={ref} className="relative hidden lg:block" style={{ height: `${STEPS.length * 100}svh` }}>
       {/* Extra bottom padding keeps the last card clear of the floating language button. */}
-      <div className="sticky top-0 h-svh flex flex-col pt-6 pb-20 px-(--margin)">
+      <div className="pinned-frame flex flex-col pb-20 px-(--margin)">
         <Heading />
-        <div className="flex-1 min-h-0 mt-10 [@media(max-height:850px)]:mt-6 grid grid-rows-[repeat(3,minmax(0,22rem))] gap-y-6 content-start">
+        <div className="flex-1 min-h-0 mt-10 [@media(max-height:850px)]:mt-6 [@media(max-height:750px)]:mt-4 grid grid-rows-[repeat(3,minmax(0,22rem))] gap-y-6 [@media(max-height:750px)]:gap-y-3 content-start">
           {STEPS.map((step, i) => (
             <Card key={step.title} step={step} index={i} active={i === active} />
           ))}

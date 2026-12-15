@@ -9,7 +9,7 @@ const STEPS = [
   { key: "missionWord1", src: "/images/mission-slideshow/Relaxing.jpg" },
   { key: "missionWord2", src: "/images/mission-slideshow/Celebrations.jpeg" },
   { key: "missionWord3", src: "/images/mission-slideshow/Gatherings.jpg" },
-  { key: "missionWord4", src: "/images/mission-slideshow/Cinema.jpg" },
+  { key: "missionWord4", src: "/images/mission-slideshow/Traveling.jpg" },
 ] as const;
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -31,7 +31,7 @@ export default function MissionScroller() {
 
   return (
     <section ref={ref} className="relative" style={{ height: `${STEPS.length * 100}svh` }}>
-      <div className="sticky top-0 h-svh flex flex-col py-6">
+      <div className="pinned-frame flex flex-col pb-6">
         <div className="site-grid gap-y-3 pb-5 md:pb-10 md:items-baseline-last">
           <h2 className="col-span-4 md:col-span-3 lg:col-span-2 whitespace-nowrap font-fisterra text-blue leading-none text-[clamp(2.25rem,3.8vw,3.75rem)]">
             {t("missionTitle")}

@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import BrandText from "@/components/BrandText";
 
 const INSTAGRAM_URL = "https://www.instagram.com/drinkfuentelos/";
 
@@ -11,6 +10,7 @@ const Navigation = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
   const lastScrollY = useRef(0);
+  const barRef = useRef<HTMLDivElement>(null);
   const t = useTranslations("Nav");
 
   const navItems = [
@@ -33,19 +33,32 @@ const Navigation = () => {
 
   const shown = isVisible || mobileOpen;
 
+  // Publish how much of the screen the bar covers right now, so pinned sections
+  // can keep their headings below it (see --nav-offset in globals.css).
+  useEffect(() => {
+    const bar = barRef.current;
+    if (!bar) return;
+    const root = document.documentElement;
+    const update = () => root.style.setProperty("--nav-offset", shown ? `${bar.offsetHeight}px` : "0px");
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(bar);
+    return () => observer.disconnect();
+  }, [shown]);
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 bg-neutral transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         shown ? "translate-y-0" : "-translate-y-full"
       }`}
     >
-      <div className="site-grid items-center py-5 md:py-6">
+      <div ref={barRef} className="site-grid items-center py-5 md:py-6">
         <Link
           href="/"
           className="col-span-3 md:col-span-2 font-fisterra text-blue text-3xl md:text-[2.5rem] leading-none justify-self-start"
           onClick={() => setMobileOpen(false)}
         >
-          <BrandText text="FUENTELO'S™" />
+          FUENTELO&apos;S
         </Link>
 
         {/* One link per column (4–6) on large screens; on tablets the columns are

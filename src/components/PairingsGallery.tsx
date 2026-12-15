@@ -71,7 +71,7 @@ export default function PairingsGallery() {
       // Pinned for exactly as much scroll as the row needs to travel.
       style={{ height: `calc(100svh + ${distance}px)` }}
     >
-      <div className="sticky top-0 h-svh flex flex-col justify-center gap-8 md:gap-12 overflow-hidden py-6">
+      <div className="pinned-frame flex flex-col [justify-content:safe_center] gap-8 md:gap-12 overflow-hidden pb-6">
         <div className="site-grid gap-y-4 md:items-baseline-last">
           <h2 className="col-span-4 font-fisterra text-blue leading-[0.95] text-[clamp(2.25rem,4.4vw,4.25rem)]">
             {t("pairingsTitle")}

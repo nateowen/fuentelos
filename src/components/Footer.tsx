@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import BrandText from "@/components/BrandText";
 import Reveal from "@/components/Reveal";
 
 const FOOTER_IMAGES = [
@@ -20,7 +19,7 @@ export default function Footer() {
     <footer className="w-full min-h-svh flex flex-col justify-end pt-24 pb-6 text-blue">
       <Reveal className="site-grid">
         <p className="col-span-full font-fisterra leading-[0.85] text-[clamp(3.5rem,7.5vw,7rem)]">
-          <BrandText text="FUENTELO'S™" />
+          FUENTELO&apos;S
         </p>
       </Reveal>
 
@@ -38,7 +37,7 @@ export default function Footer() {
           <div className="flex flex-col gap-10">
             <div>
               <h3 className="uppercase text-xl md:text-2xl tracking-wide">
-                <BrandText text={t("discover")} />
+                {t("discover")}
               </h3>
               <ul className="mt-3 flex flex-col gap-1 text-sm text-light-blue">
                 <li><Link href="/about" className={linkClass}>{t("about")}</Link></li>

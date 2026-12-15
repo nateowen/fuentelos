@@ -11,7 +11,7 @@
     "spanish": "Español"
   },
   "Footer": {
-    "discover": "Descubre Fuentelo's™",
+    "discover": "Descubre Fuentelo's",
     "about": "Nosotros",
     "beverages": "Bebidas",
     "getInTouch": "Contacto",
@@ -23,13 +23,13 @@
   "Home": {
     "heroIntro": "Fuentelo's™ no es solo cuestión de sabor: se trata de crear recuerdos duraderos y unir a las personas en los momentos que de verdad importan.",
     "heroTitleTop": "Celebra cada|momento",
-    "heroTitleBottom": "con Fuentelo's™",
+    "heroTitleBottom": "con Fuentelo's",
     "missionTitle": "NUESTRA MISIÓN",
     "missionLead": "Ayudar a las personas a celebrar los momentos más felices de la vida",
     "processTitle": "NUESTRO PROCESO",
     "harvestTitle": "Vendimia",
     "harvestBody": "La vendimia comienza cuando nuestras uvas Tempranillo y Airén alcanzan su punto óptimo de maduración, normalmente a finales del verano. El momento es crucial: cada uva se recoge a mano en el instante ideal para garantizar un sabor vibrante y una acidez equilibrada. La recogida a primera hora de la mañana preserva la frescura y evita fermentaciones no deseadas. Este cuidado por el detalle sienta las bases del carácter fresco y limpio de nuestro mosto espumoso sin alcohol.",
-    "juiceTitle": "Mosto",
+    "juiceTitle": "Prensado",
     "juiceBody": "Una vez vendimiadas, las uvas se prensan con suavidad para extraer su mosto sin comprometer el sabor ni el aroma. Empleamos un método de prensado en frío para conservar la frescura natural de la uva y evitar la oxidación. Nuestras uvas blancas Airén dan un mosto limpio y fresco con sutiles notas florales, mientras que un breve contacto con los hollejos del Tempranillo aporta a nuestro rosado su suave tono. El resultado es un mosto vibrante que captura la esencia de la fruta.",
     "carbonateTitle": "Carbonatado y embotellado",
     "carbonateBody": "Tras el prensado, los mostos puros se carbonatan con delicadeza para crear una burbuja fina y refrescante. Añadimos solo un 20 % de agua purificada para equilibrar el dulzor y realzar el paladar sin diluir los sabores naturales. La bebida se embotella después a presión en elegantes botellas de vidrio para preservar su efervescencia y frescura, garantizando que cada sorbo sea tan fresco y festivo como en el momento de su sellado.",
@@ -42,7 +42,7 @@
     "joysImageAlt": "Niños brindando con mosto espumoso en una boda"
   },
   "About": {
-    "title": "Descubre los valores del mosto espumoso de Fuentelo's™",
+    "title": "Descubre los valores del mosto espumoso de Fuentelo's",
     "intro": "Arraigados en la tradición vinícola de España, elaboramos un mosto espumoso premium que convierte los momentos cotidianos en celebraciones: honrando el pasado, celebrando el presente e inspirando el futuro.",
     "valueCelebrationTitle": "Celebración",
     "valueCelebrationBody": "Nuestras bebidas están hechas para engrandecer los momentos de la vida, convirtiendo las reuniones cotidianas en ocasiones inolvidables.",
@@ -72,6 +72,18 @@
     "roleCto": "CTO",
     "roleBrandDirector": "Director de Marca",
     "contactTitle": "CONTACTO"
+  },
+  "Contact": {
+    "us": "Estados Unidos",
+    "spain": "España",
+    "name": "Nombre",
+    "email": "Correo electrónico",
+    "phone": "Teléfono (opcional)",
+    "message": "Mensaje",
+    "send": "Enviar mensaje",
+    "sending": "Enviando…",
+    "sent": "¡Gracias! Hemos recibido tu mensaje.",
+    "error": "Lo sentimos, no se ha podido enviar tu mensaje. Inténtalo de nuevo o llámanos."
   },
   "Beverages": {
     "title": "¡Conoce los sabores!",

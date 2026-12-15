@@ -100,7 +100,7 @@ export default function Hero() {
       <div className="site-grid mt-3">
         <p className={`col-span-4 md:col-start-3 md:col-span-6 text-right ${display}`} aria-hidden>
           <Line delay={0.5}>
-            <BrandText text={t("heroTitleBottom")} />
+            {t("heroTitleBottom")}
           </Line>
         </p>
         {/* On phones the intro sits under the headline instead of beside it. */}

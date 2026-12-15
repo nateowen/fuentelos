@@ -11,7 +11,7 @@
     "spanish": "Español"
   },
   "Footer": {
-    "discover": "Discover Fuentelo's™",
+    "discover": "Discover Fuentelo's",
     "about": "About Us",
     "beverages": "Beverages",
     "getInTouch": "Get in touch",
@@ -23,7 +23,7 @@
   "Home": {
     "heroIntro": "Fuentelo's™ isn't just about taste—it's about creating lasting memories and bringing people together for moments that matter.",
     "heroTitleTop": "Celebrate every|moment",
-    "heroTitleBottom": "with Fuentelo's™",
+    "heroTitleBottom": "with Fuentelo's",
     "missionTitle": "OUR MISSION",
     "missionLead": "To help people celebrate life's most joyous moments",
     "processTitle": "OUR PROCESS",
@@ -42,7 +42,7 @@
     "joysImageAlt": "Kids raising a toast with sparkling grape juice at a wedding"
   },
   "About": {
-    "title": "Discover the values of Fuentelo's™ Sparkling Grape Juice",
+    "title": "Discover the values of Fuentelo's Sparkling Grape Juice",
     "intro": "Rooted in Spain's winemaking heritage, we craft premium sparkling grape juice that turns everyday moments into celebrations—honoring the past, celebrating the present, and inspiring the future.",
     "valueCelebrationTitle": "Celebration",
     "valueCelebrationBody": "Our drinks are made to elevate life's moments, turning everyday gatherings into unforgettable occasions.",
@@ -72,6 +72,18 @@
     "roleCto": "CTO",
     "roleBrandDirector": "Brand Director",
     "contactTitle": "CONTACT US"
+  },
+  "Contact": {
+    "us": "United States",
+    "spain": "Spain",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone (optional)",
+    "message": "Message",
+    "send": "Send message",
+    "sending": "Sending…",
+    "sent": "Thank you! We've received your message.",
+    "error": "Sorry, your message couldn't be sent. Please try again or give us a call."
   },
   "Beverages": {
     "title": "Meet the Flavors!",
