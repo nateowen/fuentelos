@@ -4,24 +4,12 @@ export default function StructuredData() {
     "@type": "Organization",
     "name": "Fuentelo's",
     "url": "https://fuentelos.com",
-    "logo": "https://fuentelos.com/labels/White.png",
+    "logo": "https://fuentelos.com/labels/share/white_en.png",
     "description": "Premium non-alcoholic sparkling grape juice made from Spanish Tempranillo and Airén grapes",
-    "foundingDate": "2020",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "123 Celebration Lane",
-      "addressLocality": "Napa Valley",
-      "addressRegion": "CA",
-      "postalCode": "94558",
-      "addressCountry": "US"
-    },
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "telephone": "+1-707-555-1234",
-      "contactType": "customer service"
-    },
+    "foundingDate": "2025",
+    // TODO: add "address" and "contactPoint" once the real business details are in.
     "sameAs": [
-      "https://www.instagram.com/fuentelos",
+      "https://www.instagram.com/drinkfuentelos/",
       "https://www.facebook.com/fuentelos"
     ],
     "hasOfferCatalog": {

@@ -11,20 +11,21 @@
     "spanish": "Español"
   },
   "Footer": {
-    "home": "Inicio",
+    "discover": "Descubre Fuentelo's™",
     "about": "Nosotros",
     "beverages": "Bebidas",
-    "blog": "Blog",
+    "getInTouch": "Contacto",
     "instagram": "Instagram",
-    "rights": "©2025 Fuentelo's™ Premier. Todos los derechos reservados."
+    "distributor": "Hazte distribuidor",
+    "rights": "© Todos los derechos reservados",
+    "privacy": "Política de privacidad"
   },
   "Home": {
-    "heroTitle": "Celebra cada momento con Fuentelo's™ Premier",
-    "whiteLabelAlt": "Etiqueta White",
-    "roseLabelAlt": "Etiqueta Rosé",
+    "heroIntro": "Fuentelo's™ no es solo cuestión de sabor: se trata de crear recuerdos duraderos y unir a las personas en los momentos que de verdad importan.",
+    "heroTitleTop": "Celebra cada|momento",
+    "heroTitleBottom": "con Fuentelo's™",
     "missionTitle": "NUESTRA MISIÓN",
-    "missionLead": "Ayudar a las personas a celebrar los momentos más felices de la vida.",
-    "missionBody": "Fuentelo's™ no es solo cuestión de sabor: se trata de crear recuerdos duraderos y unir a las personas en los momentos que de verdad importan.",
+    "missionLead": "Ayudar a las personas a celebrar los momentos más felices de la vida",
     "processTitle": "NUESTRO PROCESO",
     "harvestTitle": "Vendimia",
     "harvestBody": "La vendimia comienza cuando nuestras uvas Tempranillo y Airén alcanzan su punto óptimo de maduración, normalmente a finales del verano. El momento es crucial: cada uva se recoge a mano en el instante ideal para garantizar un sabor vibrante y una acidez equilibrada. La recogida a primera hora de la mañana preserva la frescura y evita fermentaciones no deseadas. Este cuidado por el detalle sienta las bases del carácter fresco y limpio de nuestro mosto espumoso sin alcohol.",
@@ -33,7 +34,12 @@
     "carbonateTitle": "Carbonatado y embotellado",
     "carbonateBody": "Tras el prensado, los mostos puros se carbonatan con delicadeza para crear una burbuja fina y refrescante. Añadimos solo un 20 % de agua purificada para equilibrar el dulzor y realzar el paladar sin diluir los sabores naturales. La bebida se embotella después a presión en elegantes botellas de vidrio para preservar su efervescencia y frescura, garantizando que cada sorbo sea tan fresco y festivo como en el momento de su sellado.",
     "joysTitle": "EL PLACER DE ELEGIR BEBIDAS SIN ALCOHOL",
-    "joysBody": "Optar por bebidas sin alcohol como el mosto espumoso de Fuentelo's™ fomenta un estilo de vida más saludable y permite que todos se sumen a la celebración. Perfecta para todas las edades, nuestra bebida te permite disfrutar del momento sin los efectos del alcohol."
+    "joysBody": "Optar por bebidas sin alcohol como el mosto espumoso de Fuentelo's™ fomenta un estilo de vida más saludable y permite que todos se sumen a la celebración. Perfecta para todas las edades, nuestra bebida te permite disfrutar del momento sin los efectos del alcohol.",
+    "missionWord1": "Relajarse",
+    "missionWord2": "Celebrar",
+    "missionWord3": "Reunirse",
+    "missionWord4": "Y así sin parar",
+    "joysImageAlt": "Niños brindando con mosto espumoso en una boda"
   },
   "About": {
     "title": "Descubre los valores del mosto espumoso de Fuentelo's™",
@@ -47,7 +53,7 @@
     "valueTraditionTitle": "Tradición",
     "valueTraditionBody": "Creemos que la tradición nos conecta con los momentos y valores que más importan. En cada botella honramos los rituales de reunirse, celebrar y crear recuerdos que perduran en el tiempo.",
     "legacyImageAlt": "Viñedo",
-    "legacyTitle": "UN LEGADO CON BURBUJAS DESDE ESPAÑA",
+    "legacyTitle": "UN LEGADO BRILLANTE DESDE ESPAÑA",
     "legacyP1": "Cada verano, durante más de 20 años, nuestra familia ha regresado a España, atraída por la calidez de nuestras raíces y la sencilla alegría del tiempo compartido. El pueblo natal de nuestra madre, La Alberca de Záncara, en Castilla-La Mancha, nos recibía con comidas familiares, siestas de tarde y el ritmo eterno de la vida en el campo.",
     "legacyP2Pre": "Fue durante uno de esos veranos cuando descubrimos el ",
     "legacyP2Mosto": "mosto",
@@ -64,6 +70,7 @@
     "roleBizDev": "Desarrollo de Negocio",
     "roleSocialMedia": "Responsable de Redes Sociales",
     "roleCto": "CTO",
+    "roleBrandDirector": "Director de Marca",
     "contactTitle": "CONTACTO"
   },
   "Beverages": {
@@ -80,7 +87,6 @@
     "factCarbonateWater": "20 % Agua carbonatada",
     "factCarbonatedWater": "20 % Agua carbonatada",
     "factZeroSugars": "Sin azúcares añadidos",
-    "factNoPreservatives": "Sin conservantes químicos",
     "factNoColors": "Sin colorantes artificiales",
     "factNoSweeteners": "Sin edulcorantes añadidos",
     "factNoAlcohol": "Sin alcohol",
@@ -91,6 +97,35 @@
     "factSparkle": "¡100 % BURBUJAS!",
     "pairingsTitle": "MARIDAJES PERFECTOS",
     "pairingsBody": "Descubre los acompañamientos perfectos para tu experiencia Fuentelo's™. Desde quesos artesanos hasta frutas frescas, estos maridajes realzan cada sorbo."
+  },
+  "Pairings": {
+    "hummus": "Hummus variados",
+    "tapas": "Tapas variadas",
+    "charcuterie": "Embutidos",
+    "cheese": "Queso",
+    "cheeses": "Quesos",
+    "citrus": "Cítricos",
+    "fruits": "Frutas",
+    "iceCream": "Helado",
+    "mozzarella": "Mozzarella",
+    "pizza": "Pizza",
+    "prawns": "Gambas",
+    "pretzels": "Pretzels y uvas",
+    "redVelvet": "Tarta red velvet",
+    "salmon": "Salmón",
+    "sardine": "Sardinas",
+    "scallop": "Vieiras"
+  },
+  "NutritionEU": {
+    "title": "Valores nutricionales",
+    "per100": "por 100 ml",
+    "energy": "Valor energético",
+    "fat": "Grasas",
+    "saturates": "de las cuales saturadas",
+    "carbohydrate": "Hidratos de carbono",
+    "sugars": "de los cuales azúcares",
+    "protein": "Proteínas",
+    "salt": "Sal"
   },
   "Blog": {
     "title": "Historias y celebraciones",

@@ -24,7 +24,8 @@ export async function generateMetadata({
     openGraph: {
       title: t("beveragesTitle"),
       description: t("beveragesDescription"),
-      images: ["/labels/Rose.png", "/labels/White.png"],
+      // PNG renders of the SVG labels: link previews don't support SVG.
+      images: [`/labels/share/rose_${locale === "es" ? "es" : "en"}.png`, `/labels/share/white_${locale === "es" ? "es" : "en"}.png`],
     },
   };
 }
