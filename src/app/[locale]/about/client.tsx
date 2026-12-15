@@ -15,7 +15,7 @@ const TEAM = [
   {
     name: "Cristina Stewart",
     roleKey: "roleCofounderCfo",
-    headshot: "/headshots/Cristina Stewart Headshot.jpg",
+    headshot: "/headshots/Cristina Stewart Headshot.png",
   },
   {
     name: "Rosa de la Fuente",
