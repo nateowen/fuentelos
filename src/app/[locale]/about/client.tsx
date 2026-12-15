@@ -41,7 +41,7 @@ const TEAM = [
   {
     name: "Nate Owen",
     roleKey: "roleBrandDirector",
-    headshot: "/headshots/nate.JPG",
+    headshot: "/headshots/nate.jpg",
   },
 ] as const;
 

@@ -40,6 +40,7 @@ export default function Footer() {
                 {t("discover")}
               </h3>
               <ul className="mt-3 flex flex-col gap-1 text-sm text-light-blue">
+                <li><Link href="/" className={linkClass}>{t("home")}</Link></li>
                 <li><Link href="/about" className={linkClass}>{t("about")}</Link></li>
                 <li><Link href="/beverages" className={linkClass}>{t("beverages")}</Link></li>
               </ul>
