@@ -60,8 +60,7 @@ export default function Footer() {
           {/* The floating language button hides while this line is on screen. */}
           <div id="footer-legal" className="flex justify-between gap-4 text-[0.65rem] leading-none uppercase tracking-wide text-light-blue">
             <span>{t("rights")}</span>
-            {/* TODO: link once a privacy policy page exists */}
-            <span>{t("privacy")}</span>
+            <Link href="/privacy" className="hover:text-rose transition-colors">{t("privacy")}</Link>
           </div>
         </div>
       </div>

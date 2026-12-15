@@ -83,7 +83,8 @@
     "send": "Enviar mensaje",
     "sending": "Enviando…",
     "sent": "¡Gracias! Hemos recibido tu mensaje.",
-    "error": "Lo sentimos, no se ha podido enviar tu mensaje. Inténtalo de nuevo o llámanos."
+    "error": "Lo sentimos, no se ha podido enviar tu mensaje. Inténtalo de nuevo o llámanos.",
+    "privacyNote": "Solo usaremos tus datos para responderte. Consulta nuestra <link>política de privacidad</link>."
   },
   "Beverages": {
     "title": "¡Conoce los sabores!",
@@ -143,6 +144,97 @@
     "title": "Historias y celebraciones",
     "readMore": "Leer más"
   },
+  "Privacy": {
+    "title": "Política de privacidad",
+    "updated": "Última actualización: 15 de diciembre de 2026",
+    "intro": "En Fuentelo's™ recogemos muy pocos datos sobre ti. Usamos los que nos envías para responderte, no los vendemos y no utilizamos rastreadores publicitarios ni de análisis en este sitio.",
+    "sections": [
+      {
+        "title": "Quiénes somos",
+        "body": [
+          "Este sitio web lo gestiona Global Heritage Imports LLC, la empresa estadounidense que está detrás de Fuentelo's y responsable del tratamiento de los datos personales que se describen aquí. Fuentelo's S.L. es nuestra empresa en España. Para cualquier cuestión de privacidad, puedes escribirnos al correo electrónico que aparece más abajo o por correo postal:"
+        ],
+        "list": [
+          "Estados Unidos: Global Heritage Imports LLC, 290 West 1310 North, Orem, UT 84057",
+          "España: Fuentelo's S.L., Cl. de Ayala, 59, 2b, Salamanca, 28001 Madrid"
+        ],
+        "link": {
+          "label": "karen.gudmundson@fuentelos.com",
+          "href": "mailto:karen.gudmundson@fuentelos.com"
+        }
+      },
+      {
+        "title": "Qué datos recogemos y para qué",
+        "body": [
+          "Cuando usas nuestro formulario de contacto, recibimos tu nombre, tu correo electrónico, tu mensaje y, si decides facilitarlo, tu número de teléfono. Los usamos únicamente para responderte y dar seguimiento a tu solicitud. Sin nombre, correo electrónico y mensaje no podemos contestarte, por eso esos campos son obligatorios.",
+          "Cuando visitas el sitio, nuestro proveedor de alojamiento trata automáticamente información técnica, como tu dirección IP, el tipo de navegador y las páginas solicitadas. Es necesario para mostrar el sitio y mantenerlo seguro."
+        ]
+      },
+      {
+        "title": "Base jurídica",
+        "body": [
+          "Tratamos los mensajes del formulario porque tenemos un interés legítimo en responder a quienes nos escriben o, si tu consulta es sobre una posible relación comercial, porque es una medida precontractual que tú has solicitado. Tratamos la información técnica porque tenemos un interés legítimo en que el sitio funcione de forma segura."
+        ]
+      },
+      {
+        "title": "Con quién los compartimos",
+        "body": [
+          "No vendemos tus datos ni los compartimos con fines publicitarios. Estas empresas los tratan por cuenta nuestra para que el sitio y nuestro correo funcionen:"
+        ],
+        "list": [
+          "Vercel, que aloja este sitio web",
+          "Resend, que entrega los mensajes del formulario en nuestro buzón",
+          "Google, que presta nuestro servicio de correo electrónico"
+        ]
+      },
+      {
+        "title": "Transferencias internacionales",
+        "body": [
+          "Este sitio web se gestiona desde Estados Unidos, por lo que los datos que nos envías se tratan allí. Nuestro equipo en España también puede consultarlos para ayudar a responderte. Cuando las empresas anteriores transfieren a Estados Unidos, por cuenta nuestra, datos de personas del Espacio Económico Europeo, esas transferencias están cubiertas por garantías reconocidas por la normativa de la UE, como el Marco de Privacidad de Datos UE-EE. UU. o las cláusulas contractuales tipo de la Comisión Europea."
+        ]
+      },
+      {
+        "title": "Cuánto tiempo los conservamos",
+        "body": [
+          "Conservamos tus mensajes durante el tiempo necesario para atender tu solicitud y hasta 12 meses después de nuestra última comunicación. Podemos conservarlos más tiempo si iniciamos una relación comercial o si la ley lo exige."
+        ]
+      },
+      {
+        "title": "Cookies y almacenamiento similar",
+        "body": [
+          "Solo guardamos lo que el sitio necesita para recordar tu idioma, por eso no te pedimos consentimiento para cookies:"
+        ],
+        "list": [
+          "NEXT_LOCALE: una cookie que mantiene el sitio en tu idioma. Se elimina al cerrar el navegador.",
+          "fuentelos:locale-chosen: un dato guardado en tu navegador para no volver a preguntarte el idioma. Permanece hasta que borres los datos del navegador."
+        ]
+      },
+      {
+        "title": "Tus derechos",
+        "body": [
+          "Puedes solicitar el acceso a tus datos, su rectificación, su supresión, la limitación de su tratamiento o su portabilidad. También puedes oponerte a que los usemos. Escríbenos al correo electrónico indicado arriba y te responderemos en el plazo de un mes. Es gratuito. No tomamos decisiones automatizadas sobre ti.",
+          "Si no estás conforme con cómo hemos tratado tus datos, puedes reclamar ante la autoridad de protección de datos de tu país. En España, es la Agencia Española de Protección de Datos:"
+        ],
+        "link": {
+          "label": "www.aepd.es",
+          "href": "https://www.aepd.es"
+        }
+      },
+      {
+        "title": "Menores",
+        "body": [
+          "Nuestras bebidas son para todas las edades, pero el formulario de contacto no está dirigido a menores. Si tienes menos de 14 años, pide a tu madre, padre o tutor que nos escriba."
+        ]
+      },
+      {
+        "title": "Enlaces y cambios",
+        "body": [
+          "Enlazamos a otros sitios, como Instagram, que tienen sus propias políticas de privacidad.",
+          "Si cambiamos la forma en que tratamos tus datos, actualizaremos esta página y la fecha que aparece al principio."
+        ]
+      }
+    ]
+  },
   "Metadata": {
     "homeTitle": "Fuentelo's™ | Mosto Espumoso Premium Sin Alcohol",
     "homeDescription": "Celebra cada momento con el mosto espumoso premium sin alcohol de Fuentelo's™. Elaborado con uvas españolas Tempranillo y Airén, perfecto para celebraciones, reuniones y ocasiones especiales. 100 % natural, sin azúcares añadidos.",
@@ -151,6 +243,8 @@
     "beveragesTitle": "Bebidas | Mosto Espumoso de Fuentelo's™",
     "beveragesDescription": "Descubre los mostos espumosos premium sin alcohol de Fuentelo's™: Rosé de uva Tempranillo y Blanco de uva Airén. 100 % natural, sin azúcares añadidos, perfecto para celebrar.",
     "blogTitle": "Blog | Fuentelo's™",
-    "blogDescription": "Descubre ideas para celebrar, sugerencias de servicio, historias sobre la herencia española y recetas con el mosto espumoso premium sin alcohol de Fuentelo's™."
+    "blogDescription": "Descubre ideas para celebrar, sugerencias de servicio, historias sobre la herencia española y recetas con el mosto espumoso premium sin alcohol de Fuentelo's™.",
+    "privacyTitle": "Política de privacidad",
+    "privacyDescription": "Cómo recoge, utiliza y protege Fuentelo's™ tus datos personales."
   }
 }

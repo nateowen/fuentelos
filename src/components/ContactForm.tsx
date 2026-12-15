@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -58,6 +59,16 @@ export default function ContactForm() {
       <div className="absolute -left-[9999px]" aria-hidden>
         <input name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
+
+      <p className="text-xs leading-snug text-light-blue">
+        {t.rich("privacyNote", {
+          link: (chunks) => (
+            <Link href="/privacy" className="underline underline-offset-2 hover:text-rose transition-colors">
+              {chunks}
+            </Link>
+          ),
+        })}
+      </p>
 
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
         <button
