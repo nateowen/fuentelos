@@ -14,6 +14,13 @@
   --color-white: #FFFFFF;
   --color-brown: #91805E;
   
+  /* Layout grid */
+  --margin: 1.5rem;
+  --gutter: 1rem;
+
+  /* Height of the navbar while it is showing, 0px while hidden (set by Navigation) */
+  --nav-offset: 0px;
+
   /* Font Families */
   --font-fisterra: "Fisterra Morte", serif;
   --font-helvetica: "Helvetica Neue", Helvetica, Arial;
@@ -36,24 +43,21 @@
   --color-white: #FFFFFF;
   --color-brown: #91805E;
 
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   
   /* Font Families */
   --font-fisterra: "Fisterra Morte", serif;
   --font-futura: "Futura", "Futura PT", "Futura Std", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
+@media (min-width: 48rem) {
   :root {
-    --background: #213551;
-    --foreground: #F4F1E3;
+    --gutter: 1.5rem;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--color-neutral);
+  color: var(--color-blue);
   font-family: var(--font-futura);
 }
 
@@ -66,99 +70,57 @@ body {
   font-display: swap;
 }
 
-.navbar-glow {
-  box-shadow:
-    0 8px 32px 0 rgba(150, 255, 155, 0.35), /* green glow */
-    0 2px 8px 0 rgba(0,0,0,0.08);           /* subtle shadow */
-}
-
-.slider {
-  position: relative;
-  width: 100%;
-  height: 70svh;
-  margin-top: 30px;
-  /* margin-bottom: 50px; */
-  /* border: 1px solid red; */
-  overflow: hidden;
-  user-select: none;
-}
-
-/* Mobile responsive height for slider */
-@media (max-width: 1000px) {
-  .slider {
-    height: 40svh;
-    margin-top: 10px;
+/* Fisterra draws lowercase letters as plain capitals and keeps the long swash
+   tail for uppercase "R". Default it to lowercase so headings read as clean
+   caps; add Tailwind's `uppercase` to an element to opt back into the swash. */
+@layer base {
+  .font-fisterra {
+    text-transform: lowercase;
   }
 }
 
-.slider-track {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  display: flex;
+/* Site layout grid: 4 columns on phones, 8 from md up, with 1.5rem page
+   margins. Children place themselves with col-span / col-start utilities. */
+@layer components {
+  .site-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    padding-inline: var(--margin);
+  }
+
+  @media (min-width: 48rem) {
+    .site-grid {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+  }
 }
 
-.slide {
-  flex-shrink: 0;
-  width: 350px;
-  height: 500px;
-  margin: 0 20px;
-  position: relative;
-  top: 50%;
-  transform: translateY(-50%);
-  overflow: visible;
-  display: flex;
-  flex-direction: column;
+/* Pinned (sticky) full-screen frames: the top padding grows while the navbar is
+   showing, in step with its slide, so it never covers the section heading. */
+@layer components {
+  .pinned-frame {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    padding-top: max(1.5rem, calc(var(--nav-offset) + 0.75rem));
+    transition: padding-top 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
 }
 
-.slide-image {
-  width: 100%;
-  height: 100%;
-  flex: 1;
-  overflow: hidden;
-  border-radius: 30px;
-  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+/* Hero image strip: the track holds two copies of the images, so sliding it
+   by half its width loops seamlessly. */
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
 }
 
-.slide-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  will-change: transform;
-  transform: scale(2.25);
-  user-select: none;
+.marquee-track {
+  animation: marquee 70s linear infinite;
 }
 
-.slide-overlay {
-  position: absolute;
-  bottom: -1.75rem;
-  left: 0;
-  right: 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  pointer-events: none;
-  z-index: 10;
-  transition: opacity 0.3s ease;
-  opacity: 0;
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation-duration: 240s;
+  }
 }
-
-.slide:hover .slide-overlay {
-  opacity: calc(1 - var(--slider-moving, 1));
-}
-
-.project-title {
-  font-weight: 500;
-  font-size: 0.8rem;
-}
-
-.project-arrow {
-  width: 16px;
-  height: 16px;
-}
-
-.project-arrow svg {
-  stroke: #fff;
-  stroke-width: 2;
-}
-

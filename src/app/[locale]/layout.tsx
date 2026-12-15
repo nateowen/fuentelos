@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import "lenis/dist/lenis.css";
 import "../globals.css";
 import { routing } from "@/i18n/routing";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import StructuredData from "@/components/StructuredData";
+import SmoothScroll from "@/components/SmoothScroll";
+import LanguagePrompt from "@/components/LanguagePrompt";
 
 const keywordsByLocale: Record<string, string[]> = {
   en: [
@@ -88,9 +91,10 @@ export async function generateMetadata({
       description: t("homeDescription"),
       images: [
         {
-          url: "/labels/White.png",
+          // PNG render of the SVG label: link previews don't support SVG.
+          url: `/labels/share/white_${locale === "es" ? "es" : "en"}.png`,
           width: 1200,
-          height: 630,
+          height: 1200,
           alt: "Fuentelo's™ Premium Sparkling Grape Juice",
         },
       ],
@@ -99,7 +103,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: t("homeTitle"),
       description: t("homeDescription"),
-      images: ["/labels/White.png"],
+      images: [`/labels/share/white_${locale === "es" ? "es" : "en"}.png`],
     },
     robots: {
       index: true,
@@ -138,11 +142,14 @@ export default async function LocaleLayout({
       <head>
         <StructuredData />
       </head>
-      <body className="antialiased">
+      <body className="antialiased bg-neutral text-blue">
         <NextIntlClientProvider>
-          <Navigation />
-          <main>{children}</main>
-          <Footer />
+          <SmoothScroll>
+            <Navigation />
+            <main>{children}</main>
+            <Footer />
+            <LanguagePrompt />
+          </SmoothScroll>
         </NextIntlClientProvider>
       </body>
     </html>

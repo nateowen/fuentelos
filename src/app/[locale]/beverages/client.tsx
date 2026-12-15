@@ -1,9 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import NutritionFacts from "@/components/NutritionFacts";
-import SuggestionsSlider from "@/components/SuggestionsSlider";
+import NutritionTableEU, { type NutritionEU } from "@/components/NutritionTableEU";
+import PairingsGallery from "@/components/PairingsGallery";
+import Reveal from "@/components/Reveal";
+import BrandText from "@/components/BrandText";
 
 const roseNutrition = [
   { label: "Calories", value: "110", dailyValue: "0%" },
@@ -27,128 +30,144 @@ const whiteNutrition = [
   { label: "Protein", value: "Less than 1g" },
 ];
 
-export default function BeveragesClient() {
+// EU nutrition declarations (per 100 ml) from the Spanish back labels,
+// written with Spanish decimal commas.
+const roseNutritionEU: NutritionEU = {
+  energy: "190 kJ / 45 kcal",
+  fat: "0 g",
+  saturates: "0 g",
+  carbohydrate: "11,3 g",
+  sugars: "11,3 g",
+  protein: "< 0,5 g",
+  salt: "< 0,01 g",
+};
+const whiteNutritionEU: NutritionEU = {
+  energy: "195 kJ / 47 kcal",
+  fat: "0 g",
+  saturates: "0 g",
+  carbohydrate: "11,6 g",
+  sugars: "11,6 g",
+  protein: "< 0,5 g",
+  salt: "< 0,01 g",
+};
+
+type FactKey =
+  | "factJuice" | "factCarbonateWater" | "factCarbonatedWater" | "factZeroSugars"
+  | "factNoColors" | "factNoSweeteners" | "factNoAlcohol"
+  | "factVolume" | "factTempranillo" | "factAiren" | "factNotConcentrate";
+
+type ProductProps = {
+  variant: "rose" | "white-grape";
+  heading: string;
+  label: { src: string; alt: string };
+  blurbs: string[];
+  facts: FactKey[];
+  nutrition: typeof roseNutrition;
+  nutritionEU: NutritionEU;
+};
+
+// Spelled out in full so Tailwind can see every class.
+const VARIANT = {
+  rose: { text: "text-rose", divide: "divide-rose/40 border-rose/40" },
+  "white-grape": { text: "text-white-grape", divide: "divide-white-grape/50 border-white-grape/50" },
+} as const;
+
+/**
+ * One flavour on the 8-column grid: the label in columns 1–3 (pinned while
+ * the text scrolls past on larger screens), and in columns 5–8 the name,
+ * description, ingredients list and nutrition panel.
+ */
+function Product({ variant, heading, label, blurbs, facts, nutrition, nutritionEU }: ProductProps) {
   const t = useTranslations("Beverages");
+  const isSpanish = useLocale() === "es";
+  const colors = VARIANT[variant];
+
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-b from-flavor-rose via-white-grape-light to-white-grape-light">
-      <div className="max-w-6xl mx-auto px-4  overflow-hidden md:overflow-visible">
-        <h1 className="text-center text-4xl sm:text-5xl md:text-6xl font-fisterra text-blue pt-24 pb-12 tracking-normal">{t("title")}</h1>
-
-        {/* ROSÉ SECTION */}
-        <section className="relative px-2 md:px-6 pb-12 md:pb-24">
-          {/* Decorative Rose Top Right */}
-          <div className="absolute right-0 rotate-30 top-0 w-32 md:w-64 pointer-events-none select-none hidden md:block">
-            <Image src="/icons/Rose2.svg" alt="Rose" width={256} height={256} />
-          </div>
-
-          <div className="flex flex-col md:flex-row md:items-center md:gap-8">
-            {/* Left: Heading, Label, Blurbs */}
-            <div className="flex-1">
-              <div className="flex flex-row justify-center md:justify-start items-center gap-4 md:gap-6 pb-10">
-                <h2 className="text-5xl md:text-[160px] font-fisterra text-rose leading-none">{t("roseHeading")}</h2>
-                <Image src="/labels/Rose.png" alt={t("roseLabelAlt")} width={120} height={120} className="rounded-full md:w-[200px] md:h-[200px]" />
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-20 py-6 md:py-8 px-0 md:px-6 text-blue/90 text-base text-left">
-                <div className="flex flex-col items-center justify-between gap-2 text-center">
-                  <span>{t("roseBlurb1")}</span>
-                  <Image src="/icons/Bubbles.svg" alt="Bubbles" width={80} height={80} className="md:w-[120px] md:h-[120px]" />
-                </div>
-                <div className="flex flex-col items-center justify-between gap-2 text-center">
-                  <span>{t("roseBlurb2")}</span>
-                  <Image src="/icons/PoppedChampagne.svg" alt="Popped Champagne" width={100} height={100} className="md:w-[140px] md:h-[140px]" />
-                </div>
-              </div>
-              <div className="flex flex-col md:flex-row justify-around w-full items-center gap-6 md:gap-10">
-                {/* Product Facts Box */}
-                <div className="items-center h-full rounded-3xl w-full md:w-full border-2 border-rose text-center p-4 md:p-6 text-xs sm:text-sm md:text-xl font-fisterra text-rose grid grid-cols-2 gap-1">
-                  <div className="space-y-1">
-                    <div>{t("factJuice")}</div>
-                    <div>{t("factCarbonateWater")}</div>
-                    <div>{t("factZeroSugars")}</div>
-                    <div>{t("factNoPreservatives")}</div>
-                    <div>{t("factNoColors")}</div>
-                    <div>{t("factNoSweeteners")}</div>
-                  </div>
-                  <div className="space-y-1">
-                    <div>{t("factNoAlcohol")}</div>
-                    <div>{t("factVolume")}</div>
-                    <div>{t("factTempranillo")}</div>
-                    <div>{t("factNotConcentrate")}</div>
-                    <div className="text-lg sm:text-2xl md:text-3xl mt-2">{t("factSparkle")}</div>
-                  </div>
-                </div>
-                {/* Nutrition Facts */}
-                <div className="flex flex-col items-center md:items-end justify-center">
-                  <NutritionFacts nutrition={roseNutrition} variant="rose" />
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* WHITE SECTION */}
-        <section className="relative px-2 md:px-6">
-          {/* Decorative Cherry Blossom Top Right */}
-          <div className="absolute right-8 top-[-20] w-32 md:w-64 pointer-events-none select-none hidden md:block">
-            <Image src="/icons/CherryBlossom.svg" alt="Cherry Blossom" width={256} height={256} />
-          </div>
-
-          <div className="flex flex-col md:flex-row md:items-center md:gap-8">
-            {/* Left: Heading, Label, Blurbs */}
-            <div className="flex-1">
-              <div className="flex flex-row items-center justify-center md:justify-start gap-4 md:gap-6 mb-4">
-                <h2 className="text-5xl md:text-[160px] font-fisterra text-white-grape leading-none">{t("whiteHeading")}</h2>
-                <Image src="/labels/White.png" alt={t("whiteLabelAlt")} width={120} height={120} className="rounded-full md:w-[200px] md:h-[200px]" />
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-20 py-6 md:py-8 px-0 md:px-6 text-blue/90 text-base text-left">
-                <div className="flex flex-col items-center justify-between gap-2 text-center">
-                  <span>{t("whiteBlurb1")}</span>
-                  <Image src="/icons/Flower.svg" alt="Flower" width={70} height={70} className="md:w-[100px] md:h-[100px]" />
-                </div>
-                <div className="flex flex-col items-center justify-between gap-2 text-center">
-                  <span>{t("whiteBlurb2")}</span>
-                  <Image src="/icons/IcedBeverage.svg" alt="Iced Beverage" width={80} height={80} className="md:w-[120px] md:h-[120px]" />
-                </div>
-              </div>
-              <div className="flex flex-col md:flex-row justify-around w-full items-center gap-6 md:gap-10">
-                {/* Product Facts Box */}
-                <div className="items-center h-full rounded-3xl w-full md:w-full border-2 border-white-grape text-center p-4 md:p-6 text-xs sm:text-sm md:text-xl font-fisterra text-white-grape grid grid-cols-2 gap-1">
-                  <div className="space-y-1">
-                    <div>{t("factJuice")}</div>
-                    <div>{t("factCarbonatedWater")}</div>
-                    <div>{t("factZeroSugars")}</div>
-                    <div>{t("factNoPreservatives")}</div>
-                    <div>{t("factNoColors")}</div>
-                    <div>{t("factNoSweeteners")}</div>
-                  </div>
-                  <div className="space-y-1">
-                    <div>{t("factNoAlcohol")}</div>
-                    <div>{t("factVolume")}</div>
-                    <div>{t("factAiren")}</div>
-                    <div>{t("factNotConcentrate")}</div>
-                    <div className="text-lg sm:text-2xl md:text-3xl mt-2">{t("factSparkle")}</div>
-                  </div>
-                </div>
-                {/* Nutrition Facts */}
-                <div className="flex flex-col items-center md:items-end justify-center mt-0 md:mt-0">
-                  <NutritionFacts nutrition={whiteNutrition} variant="white-grape" />
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+    <section className="site-grid gap-y-10">
+      <div className="col-span-4 md:col-span-3">
+        <Reveal className="md:sticky md:top-28">
+          <Image
+            src={label.src}
+            alt={label.alt}
+            width={600}
+            height={600}
+            className="w-2/3 md:w-full h-auto rounded-full"
+            priority={variant === "rose"}
+          />
+        </Reveal>
       </div>
 
-      <section className="w-full flex flex-col items-center justify-center pt-12 md:pt-24">
-        <h2 className="text-center text-3xl sm:text-4xl md:text-5xl font-fisterra text-blue mb-4">{t("pairingsTitle")}</h2>
-        <p className="text-center text-blue/90 text-base px-4">{t("pairingsBody")}</p>
-      </section>
+      {/* A subgrid, so the ingredients and nutrition panel sit on page columns. */}
+      <div className="col-span-4 md:col-start-5 grid grid-cols-subgrid gap-y-10 content-start">
+        <Reveal className="col-span-4">
+          <h2 className={`font-fisterra leading-[0.85] text-[clamp(3.5rem,8vw,8rem)] ${colors.text}`}>{heading}</h2>
+          <div className="mt-6 flex flex-col gap-4 text-sm md:text-base leading-relaxed text-blue">
+            {blurbs.map((text) => (
+              <p key={text}><BrandText text={text} /></p>
+            ))}
+          </div>
+        </Reveal>
 
-      {/* Serving Suggestions Slider */}
-      <SuggestionsSlider />
+        <Reveal delay={0.1} className="col-span-4 xl:col-span-2">
+          <ul className={`border-y divide-y font-fisterra text-lg leading-none ${colors.text} ${colors.divide}`}>
+            {facts.map((key) => (
+              <li key={key} className="py-2.5">{t(key)}</li>
+            ))}
+            <li className="py-3 text-2xl">{t("factSparkle")}</li>
+          </ul>
+        </Reveal>
 
+        <Reveal delay={0.2} className="col-span-4 xl:col-span-2 xl:justify-self-end">
+          {/* Spanish site: EU nutrition declaration per 100 ml, as on the Spanish
+              labels. English site: US Nutrition Facts per serving. */}
+          {isSpanish ? (
+            <NutritionTableEU values={nutritionEU} variant={variant} />
+          ) : (
+            <NutritionFacts nutrition={nutrition} variant={variant} />
+          )}
+        </Reveal>
+      </div>
+    </section>
+  );
+}
 
-      <section className="w-full h-24 md:h-36 bg-gradient-to-b from-white-grape-light to-neutral" aria-hidden="true"></section>
+export default function BeveragesClient() {
+  const t = useTranslations("Beverages");
+  // Labels come in an English and a Spanish printing.
+  const lang = useLocale() === "es" ? "es" : "en";
+
+  return (
+    <div className="flex flex-col gap-32 md:gap-48 pt-28 md:pt-40">
+      {/* The page is just the two flavours, so the title is for screen readers and search only. */}
+      <h1 className="sr-only">{t("title")}</h1>
+
+      <Product
+        variant="rose"
+        heading={t("roseHeading")}
+        label={{ src: `/labels/rose_${lang}.svg`, alt: t("roseLabelAlt") }}
+        blurbs={[t("roseBlurb1"), t("roseBlurb2")]}
+        facts={[
+          "factJuice", "factCarbonateWater", "factZeroSugars", "factNoColors",
+          "factNoSweeteners", "factNoAlcohol", "factVolume", "factTempranillo", "factNotConcentrate",
+        ]}
+        nutrition={roseNutrition}
+        nutritionEU={roseNutritionEU}
+      />
+
+      <Product
+        variant="white-grape"
+        heading={t("whiteHeading")}
+        label={{ src: `/labels/white_${lang}.svg`, alt: t("whiteLabelAlt") }}
+        blurbs={[t("whiteBlurb1"), t("whiteBlurb2")]}
+        facts={[
+          "factJuice", "factCarbonatedWater", "factZeroSugars", "factNoColors",
+          "factNoSweeteners", "factNoAlcohol", "factVolume", "factAiren", "factNotConcentrate",
+        ]}
+        nutrition={whiteNutrition}
+        nutritionEU={whiteNutritionEU}
+      />
+
+      <PairingsGallery />
     </div>
   );
 }

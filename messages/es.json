@@ -11,32 +11,38 @@
     "spanish": "Español"
   },
   "Footer": {
-    "home": "Inicio",
+    "discover": "Descubre Fuentelo's",
     "about": "Nosotros",
     "beverages": "Bebidas",
-    "blog": "Blog",
+    "getInTouch": "Contacto",
     "instagram": "Instagram",
-    "rights": "©2025 Fuentelo's™ Premier. Todos los derechos reservados."
+    "distributor": "Hazte distribuidor",
+    "rights": "© Todos los derechos reservados",
+    "privacy": "Política de privacidad"
   },
   "Home": {
-    "heroTitle": "Celebra cada momento con Fuentelo's™ Premier",
-    "whiteLabelAlt": "Etiqueta White",
-    "roseLabelAlt": "Etiqueta Rosé",
+    "heroIntro": "Fuentelo's™ no es solo cuestión de sabor: se trata de crear recuerdos duraderos y unir a las personas en los momentos que de verdad importan.",
+    "heroTitleTop": "Celebra cada|momento",
+    "heroTitleBottom": "con Fuentelo's",
     "missionTitle": "NUESTRA MISIÓN",
-    "missionLead": "Ayudar a las personas a celebrar los momentos más felices de la vida.",
-    "missionBody": "Fuentelo's™ no es solo cuestión de sabor: se trata de crear recuerdos duraderos y unir a las personas en los momentos que de verdad importan.",
+    "missionLead": "Ayudar a las personas a celebrar los momentos más felices de la vida",
     "processTitle": "NUESTRO PROCESO",
     "harvestTitle": "Vendimia",
     "harvestBody": "La vendimia comienza cuando nuestras uvas Tempranillo y Airén alcanzan su punto óptimo de maduración, normalmente a finales del verano. El momento es crucial: cada uva se recoge a mano en el instante ideal para garantizar un sabor vibrante y una acidez equilibrada. La recogida a primera hora de la mañana preserva la frescura y evita fermentaciones no deseadas. Este cuidado por el detalle sienta las bases del carácter fresco y limpio de nuestro mosto espumoso sin alcohol.",
-    "juiceTitle": "Mosto",
+    "juiceTitle": "Prensado",
     "juiceBody": "Una vez vendimiadas, las uvas se prensan con suavidad para extraer su mosto sin comprometer el sabor ni el aroma. Empleamos un método de prensado en frío para conservar la frescura natural de la uva y evitar la oxidación. Nuestras uvas blancas Airén dan un mosto limpio y fresco con sutiles notas florales, mientras que un breve contacto con los hollejos del Tempranillo aporta a nuestro rosado su suave tono. El resultado es un mosto vibrante que captura la esencia de la fruta.",
     "carbonateTitle": "Carbonatado y embotellado",
     "carbonateBody": "Tras el prensado, los mostos puros se carbonatan con delicadeza para crear una burbuja fina y refrescante. Añadimos solo un 20 % de agua purificada para equilibrar el dulzor y realzar el paladar sin diluir los sabores naturales. La bebida se embotella después a presión en elegantes botellas de vidrio para preservar su efervescencia y frescura, garantizando que cada sorbo sea tan fresco y festivo como en el momento de su sellado.",
     "joysTitle": "EL PLACER DE ELEGIR BEBIDAS SIN ALCOHOL",
-    "joysBody": "Optar por bebidas sin alcohol como el mosto espumoso de Fuentelo's™ fomenta un estilo de vida más saludable y permite que todos se sumen a la celebración. Perfecta para todas las edades, nuestra bebida te permite disfrutar del momento sin los efectos del alcohol."
+    "joysBody": "Optar por bebidas sin alcohol como el mosto espumoso de Fuentelo's™ fomenta un estilo de vida más saludable y permite que todos se sumen a la celebración. Perfecta para todas las edades, nuestra bebida te permite disfrutar del momento sin los efectos del alcohol.",
+    "missionWord1": "Relajarse",
+    "missionWord2": "Celebrar",
+    "missionWord3": "Reunirse",
+    "missionWord4": "Y así sin parar",
+    "joysImageAlt": "Niños brindando con mosto espumoso en una boda"
   },
   "About": {
-    "title": "Descubre los valores del mosto espumoso de Fuentelo's™",
+    "title": "Descubre los valores del mosto espumoso de Fuentelo's",
     "intro": "Arraigados en la tradición vinícola de España, elaboramos un mosto espumoso premium que convierte los momentos cotidianos en celebraciones: honrando el pasado, celebrando el presente e inspirando el futuro.",
     "valueCelebrationTitle": "Celebración",
     "valueCelebrationBody": "Nuestras bebidas están hechas para engrandecer los momentos de la vida, convirtiendo las reuniones cotidianas en ocasiones inolvidables.",
@@ -47,7 +53,7 @@
     "valueTraditionTitle": "Tradición",
     "valueTraditionBody": "Creemos que la tradición nos conecta con los momentos y valores que más importan. En cada botella honramos los rituales de reunirse, celebrar y crear recuerdos que perduran en el tiempo.",
     "legacyImageAlt": "Viñedo",
-    "legacyTitle": "UN LEGADO CON BURBUJAS DESDE ESPAÑA",
+    "legacyTitle": "UN LEGADO BRILLANTE DESDE ESPAÑA",
     "legacyP1": "Cada verano, durante más de 20 años, nuestra familia ha regresado a España, atraída por la calidez de nuestras raíces y la sencilla alegría del tiempo compartido. El pueblo natal de nuestra madre, La Alberca de Záncara, en Castilla-La Mancha, nos recibía con comidas familiares, siestas de tarde y el ritmo eterno de la vida en el campo.",
     "legacyP2Pre": "Fue durante uno de esos veranos cuando descubrimos el ",
     "legacyP2Mosto": "mosto",
@@ -64,7 +70,21 @@
     "roleBizDev": "Desarrollo de Negocio",
     "roleSocialMedia": "Responsable de Redes Sociales",
     "roleCto": "CTO",
+    "roleBrandDirector": "Director de Marca",
     "contactTitle": "CONTACTO"
+  },
+  "Contact": {
+    "us": "Estados Unidos",
+    "spain": "España",
+    "name": "Nombre",
+    "email": "Correo electrónico",
+    "phone": "Teléfono (opcional)",
+    "message": "Mensaje",
+    "send": "Enviar mensaje",
+    "sending": "Enviando…",
+    "sent": "¡Gracias! Hemos recibido tu mensaje.",
+    "error": "Lo sentimos, no se ha podido enviar tu mensaje. Inténtalo de nuevo o llámanos.",
+    "privacyNote": "Solo usaremos tus datos para responderte. Consulta nuestra <link>política de privacidad</link>."
   },
   "Beverages": {
     "title": "¡Conoce los sabores!",
@@ -80,7 +100,6 @@
     "factCarbonateWater": "20 % Agua carbonatada",
     "factCarbonatedWater": "20 % Agua carbonatada",
     "factZeroSugars": "Sin azúcares añadidos",
-    "factNoPreservatives": "Sin conservantes químicos",
     "factNoColors": "Sin colorantes artificiales",
     "factNoSweeteners": "Sin edulcorantes añadidos",
     "factNoAlcohol": "Sin alcohol",
@@ -92,9 +111,129 @@
     "pairingsTitle": "MARIDAJES PERFECTOS",
     "pairingsBody": "Descubre los acompañamientos perfectos para tu experiencia Fuentelo's™. Desde quesos artesanos hasta frutas frescas, estos maridajes realzan cada sorbo."
   },
+  "Pairings": {
+    "hummus": "Hummus variados",
+    "tapas": "Tapas variadas",
+    "charcuterie": "Embutidos",
+    "cheese": "Queso",
+    "cheeses": "Quesos",
+    "citrus": "Cítricos",
+    "fruits": "Frutas",
+    "iceCream": "Helado",
+    "mozzarella": "Mozzarella",
+    "pizza": "Pizza",
+    "prawns": "Gambas",
+    "pretzels": "Pretzels y uvas",
+    "redVelvet": "Tarta red velvet",
+    "salmon": "Salmón",
+    "sardine": "Sardinas",
+    "scallop": "Vieiras"
+  },
+  "NutritionEU": {
+    "title": "Valores nutricionales",
+    "per100": "por 100 ml",
+    "energy": "Valor energético",
+    "fat": "Grasas",
+    "saturates": "de las cuales saturadas",
+    "carbohydrate": "Hidratos de carbono",
+    "sugars": "de los cuales azúcares",
+    "protein": "Proteínas",
+    "salt": "Sal"
+  },
   "Blog": {
     "title": "Historias y celebraciones",
     "readMore": "Leer más"
+  },
+  "Privacy": {
+    "title": "Política de privacidad",
+    "updated": "Última actualización: 15 de diciembre de 2026",
+    "intro": "En Fuentelo's™ recogemos muy pocos datos sobre ti. Usamos los que nos envías para responderte, no los vendemos y no utilizamos rastreadores publicitarios ni de análisis en este sitio.",
+    "sections": [
+      {
+        "title": "Quiénes somos",
+        "body": [
+          "Este sitio web lo gestiona Global Heritage Imports LLC, la empresa estadounidense que está detrás de Fuentelo's y responsable del tratamiento de los datos personales que se describen aquí. Fuentelo's S.L. es nuestra empresa en España. Para cualquier cuestión de privacidad, puedes escribirnos al correo electrónico que aparece más abajo o por correo postal:"
+        ],
+        "list": [
+          "Estados Unidos: Global Heritage Imports LLC, 290 West 1310 North, Orem, UT 84057",
+          "España: Fuentelo's S.L., Cl. de Ayala, 59, 2b, Salamanca, 28001 Madrid"
+        ],
+        "link": {
+          "label": "karen.gudmundson@fuentelos.com",
+          "href": "mailto:karen.gudmundson@fuentelos.com"
+        }
+      },
+      {
+        "title": "Qué datos recogemos y para qué",
+        "body": [
+          "Cuando usas nuestro formulario de contacto, recibimos tu nombre, tu correo electrónico, tu mensaje y, si decides facilitarlo, tu número de teléfono. Los usamos únicamente para responderte y dar seguimiento a tu solicitud. Sin nombre, correo electrónico y mensaje no podemos contestarte, por eso esos campos son obligatorios.",
+          "Cuando visitas el sitio, nuestro proveedor de alojamiento trata automáticamente información técnica, como tu dirección IP, el tipo de navegador y las páginas solicitadas. Es necesario para mostrar el sitio y mantenerlo seguro."
+        ]
+      },
+      {
+        "title": "Base jurídica",
+        "body": [
+          "Tratamos los mensajes del formulario porque tenemos un interés legítimo en responder a quienes nos escriben o, si tu consulta es sobre una posible relación comercial, porque es una medida precontractual que tú has solicitado. Tratamos la información técnica porque tenemos un interés legítimo en que el sitio funcione de forma segura."
+        ]
+      },
+      {
+        "title": "Con quién los compartimos",
+        "body": [
+          "No vendemos tus datos ni los compartimos con fines publicitarios. Estas empresas los tratan por cuenta nuestra para que el sitio y nuestro correo funcionen:"
+        ],
+        "list": [
+          "Vercel, que aloja este sitio web",
+          "Resend, que entrega los mensajes del formulario en nuestro buzón",
+          "Google, que presta nuestro servicio de correo electrónico"
+        ]
+      },
+      {
+        "title": "Transferencias internacionales",
+        "body": [
+          "Este sitio web se gestiona desde Estados Unidos, por lo que los datos que nos envías se tratan allí. Nuestro equipo en España también puede consultarlos para ayudar a responderte. Cuando las empresas anteriores transfieren a Estados Unidos, por cuenta nuestra, datos de personas del Espacio Económico Europeo, esas transferencias están cubiertas por garantías reconocidas por la normativa de la UE, como el Marco de Privacidad de Datos UE-EE. UU. o las cláusulas contractuales tipo de la Comisión Europea."
+        ]
+      },
+      {
+        "title": "Cuánto tiempo los conservamos",
+        "body": [
+          "Conservamos tus mensajes durante el tiempo necesario para atender tu solicitud y hasta 12 meses después de nuestra última comunicación. Podemos conservarlos más tiempo si iniciamos una relación comercial o si la ley lo exige."
+        ]
+      },
+      {
+        "title": "Cookies y almacenamiento similar",
+        "body": [
+          "Solo guardamos lo que el sitio necesita para recordar tu idioma, por eso no te pedimos consentimiento para cookies:"
+        ],
+        "list": [
+          "NEXT_LOCALE: una cookie que mantiene el sitio en tu idioma. Se elimina al cerrar el navegador.",
+          "fuentelos:locale-chosen: un dato guardado en tu navegador para no volver a preguntarte el idioma. Permanece hasta que borres los datos del navegador."
+        ]
+      },
+      {
+        "title": "Tus derechos",
+        "body": [
+          "Puedes solicitar el acceso a tus datos, su rectificación, su supresión, la limitación de su tratamiento o su portabilidad. También puedes oponerte a que los usemos. Escríbenos al correo electrónico indicado arriba y te responderemos en el plazo de un mes. Es gratuito. No tomamos decisiones automatizadas sobre ti.",
+          "Si no estás conforme con cómo hemos tratado tus datos, puedes reclamar ante la autoridad de protección de datos de tu país. En España, es la Agencia Española de Protección de Datos:"
+        ],
+        "link": {
+          "label": "www.aepd.es",
+          "href": "https://www.aepd.es"
+        }
+      },
+      {
+        "title": "Menores",
+        "body": [
+          "Nuestras bebidas son para todas las edades, pero el formulario de contacto no está dirigido a menores. Si tienes menos de 14 años, pide a tu madre, padre o tutor que nos escriba."
+        ]
+      },
+      {
+        "title": "Enlaces y cambios",
+        "body": [
+          "Enlazamos a otros sitios, como Instagram, que tienen sus propias políticas de privacidad.",
+          "Si cambiamos la forma en que tratamos tus datos, actualizaremos esta página y la fecha que aparece al principio."
+        ]
+      }
+    ]
   },
   "Metadata": {
     "homeTitle": "Fuentelo's™ | Mosto Espumoso Premium Sin Alcohol",
@@ -104,6 +243,8 @@
     "beveragesTitle": "Bebidas | Mosto Espumoso de Fuentelo's™",
     "beveragesDescription": "Descubre los mostos espumosos premium sin alcohol de Fuentelo's™: Rosé de uva Tempranillo y Blanco de uva Airén. 100 % natural, sin azúcares añadidos, perfecto para celebrar.",
     "blogTitle": "Blog | Fuentelo's™",
-    "blogDescription": "Descubre ideas para celebrar, sugerencias de servicio, historias sobre la herencia española y recetas con el mosto espumoso premium sin alcohol de Fuentelo's™."
+    "blogDescription": "Descubre ideas para celebrar, sugerencias de servicio, historias sobre la herencia española y recetas con el mosto espumoso premium sin alcohol de Fuentelo's™.",
+    "privacyTitle": "Política de privacidad",
+    "privacyDescription": "Cómo recoge, utiliza y protege Fuentelo's™ tus datos personales."
   }
 }

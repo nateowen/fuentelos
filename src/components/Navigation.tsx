@@ -1,164 +1,133 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { useLocale, useTranslations } from "next-intl";
-import { Link, usePathname } from "@/i18n/navigation";
-import { routing } from "@/i18n/routing";
-import BrandText from "@/components/BrandText";
+import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 
-const LanguageSwitcher = ({ onNavigate }: { onNavigate?: () => void }) => {
-  const pathname = usePathname();
-  const activeLocale = useLocale();
-  const t = useTranslations("Nav");
-
-  return (
-    <div className="flex items-center gap-2" aria-label={t("language")}>
-      {routing.locales.map((locale, index) => (
-        <span key={locale} className="flex items-center gap-2">
-          {index > 0 && <span className="text-neutral/40">/</span>}
-          <Link
-            href={pathname}
-            locale={locale}
-            onClick={onNavigate}
-            aria-current={locale === activeLocale ? "true" : undefined}
-            className={`text-sm uppercase transition-colors ${
-              locale === activeLocale
-                ? "text-white-grape font-semibold"
-                : "text-neutral hover:text-white-grape"
-            }`}
-          >
-            {locale === "es" ? t("spanish") : t("english")}
-          </Link>
-        </span>
-      ))}
-    </div>
-  );
-};
+const INSTAGRAM_URL = "https://www.instagram.com/drinkfuentelos/";
 
 const Navigation = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
+  const lastScrollY = useRef(0);
+  const barRef = useRef<HTMLDivElement>(null);
   const t = useTranslations("Nav");
+
   const navItems = [
     { name: t("home"), href: "/" },
     { name: t("about"), href: "/about" },
     { name: t("beverages"), href: "/beverages" },
-    // { name: t("blog"), href: "/blog" },
   ];
 
+  // Hide the bar while scrolling down, bring it back on any scroll up.
   useEffect(() => {
     const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-
-      // Show navbar when scrolling up, hide when scrolling down
-      if (currentScrollY < lastScrollY) {
-        setIsVisible(true);
-      } else if (currentScrollY > lastScrollY && currentScrollY > 100) {
-        setIsVisible(false);
-      }
-
-      setLastScrollY(currentScrollY);
+      const y = window.scrollY;
+      if (y < lastScrollY.current || y < 100) setIsVisible(true);
+      else if (y > lastScrollY.current) setIsVisible(false);
+      lastScrollY.current = y;
     };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
+  const shown = isVisible || mobileOpen;
 
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, [lastScrollY]);
+  // Publish how much of the screen the bar covers right now, so pinned sections
+  // can keep their headings below it (see --nav-offset in globals.css).
+  useEffect(() => {
+    const bar = barRef.current;
+    if (!bar) return;
+    const root = document.documentElement;
+    const update = () => root.style.setProperty("--nav-offset", shown ? `${bar.offsetHeight}px` : "0px");
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(bar);
+    return () => observer.disconnect();
+  }, [shown]);
 
   return (
-    <nav>
-      {/* Desktop Navigation */}
-      <div className="fixed top-0 left-0 right-0 z-50 bg-blue border-b-4 border-light-blue hidden md:block shadow-lg">
-        <div className="py-4 px-8 flex items-center justify-between">
-          {/* FUENTELO'S Link */}
-          <Link
-            href="/"
-            className="font-fisterra text-3xl lg:text-4xl text-neutral transition-colors"
-          >
-            <BrandText text="Fuentelo's™" />
-          </Link>
+    <header
+      className={`fixed inset-x-0 top-0 z-50 bg-neutral transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        shown ? "translate-y-0" : "-translate-y-full"
+      }`}
+    >
+      <div ref={barRef} className="site-grid items-center py-5 md:py-6">
+        <Link
+          href="/"
+          className="col-span-3 md:col-span-2 font-fisterra text-blue text-3xl md:text-[2.5rem] leading-none justify-self-start"
+          onClick={() => setMobileOpen(false)}
+        >
+          FUENTELO&apos;S
+        </Link>
 
-          {/* Navigation Items */}
-          <div className="flex flex-row gap-12">
+        {/* One link per column (4–6) on large screens; on tablets the columns are
+            too narrow for that, so the links start at column 4 and sit a gutter apart. */}
+        <nav className="hidden md:flex lg:grid md:col-start-4 md:col-span-3 lg:grid-cols-3 gap-x-(--gutter)">
+          {navItems.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="text-sm uppercase tracking-wide text-blue hover:text-rose transition-colors"
+            >
+              {item.name}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="hidden md:flex md:col-start-7 md:col-span-2 justify-end">
+          <a
+            href={INSTAGRAM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-rose text-neutral font-fisterra text-lg leading-none px-5 py-3 hover:bg-blue transition-colors duration-300"
+          >
+            {t("followUs")}
+          </a>
+        </div>
+
+        <button
+          onClick={() => setMobileOpen(!mobileOpen)}
+          className="md:hidden col-start-4 justify-self-end flex flex-col justify-center items-center w-8 h-8 gap-1.5"
+          aria-label={t("toggleMenu")}
+          aria-expanded={mobileOpen}
+        >
+          <span className={`block w-6 h-0.5 bg-blue transition-transform duration-300 ${mobileOpen ? "rotate-45 translate-y-2" : ""}`} />
+          <span className={`block w-6 h-0.5 bg-blue transition-opacity duration-300 ${mobileOpen ? "opacity-0" : ""}`} />
+          <span className={`block w-6 h-0.5 bg-blue transition-transform duration-300 ${mobileOpen ? "-rotate-45 -translate-y-2" : ""}`} />
+        </button>
+      </div>
+
+      {/* Mobile menu */}
+      <div
+        className={`md:hidden grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          mobileOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+        }`}
+      >
+        <div className="overflow-hidden">
+          <div className="px-(--margin) pb-8 pt-2 flex flex-col gap-5 border-b border-blue/15">
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-base text-neutral uppercase hover:text-white-grape transition-colors"
+                className="font-fisterra text-4xl text-blue"
+                onClick={() => setMobileOpen(false)}
               >
                 {item.name}
               </Link>
             ))}
-          </div>
-
-          <div className="flex items-center gap-6">
-            <LanguageSwitcher />
             <a
-              href="https://www.instagram.com/drinkfuentelos/" target="_blank" rel="noopener noreferrer"
-              className="text-xl text-blue bg-white-grape font-fisterra tracking-wider rounded-full px-4 py-1 hover:scale-110 hover:bg-rose transition-all duration-300"
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="self-start mt-2 bg-rose text-neutral font-fisterra text-lg leading-none px-5 py-3"
             >
               {t("followUs")}
             </a>
           </div>
         </div>
       </div>
-
-      {/* Mobile Navigation */}
-      <div className={`fixed top-0 left-0 right-0 z-50 bg-blue md:hidden rounded-b-2xl shadow-lg transition-transform duration-300 ${isVisible ? 'translate-y-0' : '-translate-y-full'}`}>
-        {/* Header portion */}
-        <div className="p-4 flex justify-between items-center">
-          {/* FUENTELO'S Link */}
-          <Link
-            href="/"
-            className="font-fisterra text-2xl text-neutral transition-colors"
-          >
-            <BrandText text="Fuentelo's™" />
-          </Link>
-
-          {/* Hamburger Icon */}
-          <button
-            onClick={() => setMobileOpen(!mobileOpen)}
-            className="flex flex-col justify-center items-center w-8 h-8 space-y-1"
-            aria-label={t("toggleMenu")}
-          >
-            <span className={`block w-6 h-0.5 bg-neutral transition-all duration-300 ${mobileOpen ? 'rotate-45 translate-y-1.5' : ''}`}></span>
-            <span className={`block w-6 h-0.5 bg-neutral transition-all duration-300 ${mobileOpen ? 'opacity-0' : ''}`}></span>
-            <span className={`block w-6 h-0.5 bg-neutral transition-all duration-300 ${mobileOpen ? '-rotate-45 -translate-y-1.5' : ''}`}></span>
-          </button>
-        </div>
-
-        {/* Mobile Menu - expands underneath header */}
-        <div className={`overflow-hidden transition-all duration-300 ${mobileOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}>
-          <div className="px-4">
-            <div className="flex flex-col space-y-6">
-              {navItems.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="text-md text-neutral uppercase transition-colors text-center"
-                  onClick={() => setMobileOpen(false)}
-                >
-                  {item.name}
-                </Link>
-              ))}
-            </div>
-            <div className="flex justify-center pt-6">
-              <LanguageSwitcher onNavigate={() => setMobileOpen(false)} />
-            </div>
-            <div className="flex justify-center pt-6 pb-4">
-              <a href="https://www.instagram.com/drinkfuentelos/" target="_blank" rel="noopener noreferrer"
-                className="text-xl text-blue bg-white-grape font-fisterra tracking-wider rounded-full px-8 py-2 text-center"
-              >
-                {t("followUs")}
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </nav>
+    </header>
   );
 };
 

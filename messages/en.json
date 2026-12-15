@@ -11,20 +11,21 @@
     "spanish": "Español"
   },
   "Footer": {
-    "home": "Home",
+    "discover": "Discover Fuentelo's",
     "about": "About Us",
     "beverages": "Beverages",
-    "blog": "Blog",
+    "getInTouch": "Get in touch",
     "instagram": "Instagram",
-    "rights": "©2025 Fuentelo's™ Premier. All rights reserved."
+    "distributor": "Become a distributor",
+    "rights": "© All rights reserved",
+    "privacy": "Privacy policy"
   },
   "Home": {
-    "heroTitle": "Celebrate Every Moment with Fuentelo's™ Premier",
-    "whiteLabelAlt": "White Label",
-    "roseLabelAlt": "Rose Label",
+    "heroIntro": "Fuentelo's™ isn't just about taste—it's about creating lasting memories and bringing people together for moments that matter.",
+    "heroTitleTop": "Celebrate every|moment",
+    "heroTitleBottom": "with Fuentelo's",
     "missionTitle": "OUR MISSION",
-    "missionLead": "To help people celebrate life's most joyous moments.",
-    "missionBody": "Fuentelo's™ isn't just about taste—it's about creating lasting memories and bringing people together for moments that matter.",
+    "missionLead": "To help people celebrate life's most joyous moments",
     "processTitle": "OUR PROCESS",
     "harvestTitle": "Harvest",
     "harvestBody": "Harvesting begins when our Tempranillo and Airén grapes reach peak ripeness, typically in late summer. Timing is crucial—each grape is handpicked at the ideal moment to ensure vibrant flavor and balanced acidity. Early morning harvesting preserves freshness and prevents unwanted fermentation. This careful attention to detail sets the foundation for the crisp, clean character of our non-alcoholic sparkling grape juice.",
@@ -33,10 +34,15 @@
     "carbonateTitle": "Carbonate & Bottle",
     "carbonateBody": "After juicing, the pure grape juices are delicately carbonated to create a fine, refreshing sparkle. We add just 20% purified water to balance sweetness and enhance drinkability without diluting the natural flavors. The beverage is then bottled under pressure in elegant glass bottles to preserve its effervescence and freshness—ensuring every sip is as crisp and celebratory as the moment it was sealed.",
     "joysTitle": "THE JOYS OF CHOOSING NON-ALCOHOLIC BEVERAGES",
-    "joysBody": "Opting for non-alcoholic beverages like Fuentelo's™ sparkling grape juice promotes a healthier lifestyle while ensuring everyone can join in the celebration. Perfect for all ages, our drink allows you to savor the moment without the effects of alcohol."
+    "joysBody": "Opting for non-alcoholic beverages like Fuentelo's™ sparkling grape juice promotes a healthier lifestyle while ensuring everyone can join in the celebration. Perfect for all ages, our drink allows you to savor the moment without the effects of alcohol.",
+    "missionWord1": "Relaxing",
+    "missionWord2": "Celebrating",
+    "missionWord3": "Gathering",
+    "missionWord4": "And on and on",
+    "joysImageAlt": "Kids raising a toast with sparkling grape juice at a wedding"
   },
   "About": {
-    "title": "Discover the values of Fuentelo's™ Sparkling Grape Juice",
+    "title": "Discover the values of Fuentelo's Sparkling Grape Juice",
     "intro": "Rooted in Spain's winemaking heritage, we craft premium sparkling grape juice that turns everyday moments into celebrations—honoring the past, celebrating the present, and inspiring the future.",
     "valueCelebrationTitle": "Celebration",
     "valueCelebrationBody": "Our drinks are made to elevate life's moments, turning everyday gatherings into unforgettable occasions.",
@@ -64,7 +70,21 @@
     "roleBizDev": "Business Development",
     "roleSocialMedia": "Social Media Manager",
     "roleCto": "CTO",
+    "roleBrandDirector": "Brand Director",
     "contactTitle": "CONTACT US"
+  },
+  "Contact": {
+    "us": "United States",
+    "spain": "Spain",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone (optional)",
+    "message": "Message",
+    "send": "Send message",
+    "sending": "Sending…",
+    "sent": "Thank you! We've received your message.",
+    "error": "Sorry, your message couldn't be sent. Please try again or give us a call.",
+    "privacyNote": "We'll only use your details to answer you. See our <link>privacy policy</link>."
   },
   "Beverages": {
     "title": "Meet the Flavors!",
@@ -77,10 +97,9 @@
     "whiteBlurb1": "Fuentelo's™ White captures the vibrant essence of Spain's Airén grape with its bright color releasing aromas of fresh apple, pear, and white peach, laced with hints of citrus blossom and honey.",
     "whiteBlurb2": "Each sip bursts with crisp orchard fruit, softened by a silky texture and subtle notes of wildflower and golden raisin.",
     "factJuice": "80% Juice",
-    "factCarbonateWater": "20% Carbonate Water",
+    "factCarbonateWater": "20% Carbonated Water",
     "factCarbonatedWater": "20% Carbonated Water",
     "factZeroSugars": "Zero Added Sugars",
-    "factNoPreservatives": "No Chemical Preservatives",
     "factNoColors": "No Artificial Colors",
     "factNoSweeteners": "No Added Sweeteners",
     "factNoAlcohol": "No Alcohol",
@@ -92,9 +111,129 @@
     "pairingsTitle": "PERFECT PAIRINGS",
     "pairingsBody": "Discover the perfect accompaniments for your Fuentelo's™ experience. From artisanal cheeses to fresh fruits, these pairings enhance every sip."
   },
+  "Pairings": {
+    "hummus": "Assorted Hummus",
+    "tapas": "Assorted Tapas",
+    "charcuterie": "Charcuterie",
+    "cheese": "Cheese",
+    "cheeses": "Cheeses",
+    "citrus": "Citrus",
+    "fruits": "Fruits",
+    "iceCream": "Ice Cream",
+    "mozzarella": "Mozzarella",
+    "pizza": "Pizza",
+    "prawns": "Prawns",
+    "pretzels": "Pretzels and Grapes",
+    "redVelvet": "Red Velvet",
+    "salmon": "Salmon",
+    "sardine": "Sardine",
+    "scallop": "Scallop"
+  },
+  "NutritionEU": {
+    "title": "Nutritional values",
+    "per100": "per 100 ml",
+    "energy": "Energy",
+    "fat": "Fat",
+    "saturates": "of which saturates",
+    "carbohydrate": "Carbohydrates",
+    "sugars": "of which sugars",
+    "protein": "Proteins",
+    "salt": "Salt"
+  },
   "Blog": {
     "title": "Stories & Celebrations",
     "readMore": "Read More"
+  },
+  "Privacy": {
+    "title": "Privacy policy",
+    "updated": "Last updated: December 15, 2026",
+    "intro": "Fuentelo's™ collects very little about you. We use the details you send us to answer you, we don't sell them, and we don't use advertising or analytics trackers on this site.",
+    "sections": [
+      {
+        "title": "Who we are",
+        "body": [
+          "This website is run by Global Heritage Imports LLC, the United States company behind Fuentelo's, which is responsible for the personal information described here. Fuentelo's S.L. is our company in Spain. You can reach us about privacy at the email address below or by post:"
+        ],
+        "list": [
+          "United States: Global Heritage Imports LLC, 290 West 1310 North, Orem, UT 84057",
+          "Spain: Fuentelo's S.L., Cl. de Ayala, 59, 2b, Salamanca, 28001 Madrid"
+        ],
+        "link": {
+          "label": "karen.gudmundson@fuentelos.com",
+          "href": "mailto:karen.gudmundson@fuentelos.com"
+        }
+      },
+      {
+        "title": "What we collect and why",
+        "body": [
+          "When you use our contact form, we receive your name, your email address, your message and, if you choose to give it, your phone number. We use them only to answer you and follow up on your request. Without a name, email address and message we can't reply, so those fields are required.",
+          "When you visit the site, our hosting provider automatically processes technical information such as your IP address, browser type and the pages requested. This is needed to deliver the site and keep it secure."
+        ]
+      },
+      {
+        "title": "Our legal basis",
+        "body": [
+          "We handle contact form messages because we have a legitimate interest in answering people who write to us or, if you are asking about doing business with us, because it is a step you have requested before entering into a contract. We process technical information because we have a legitimate interest in running a secure, working website."
+        ]
+      },
+      {
+        "title": "Who we share it with",
+        "body": [
+          "We don't sell your information or share it for advertising. These companies process it on our behalf so the site and our email can work:"
+        ],
+        "list": [
+          "Vercel, which hosts this website",
+          "Resend, which delivers contact form messages to our inbox",
+          "Google, which provides our email"
+        ]
+      },
+      {
+        "title": "International transfers",
+        "body": [
+          "This website is run from the United States, so the information you send us is processed there. Our team in Spain may also see it to help answer you. Where the companies above transfer information about people in the European Economic Area to the United States on our behalf, this is covered by safeguards recognized by EU law, such as the EU-U.S. Data Privacy Framework or the European Commission's standard contractual clauses."
+        ]
+      },
+      {
+        "title": "How long we keep it",
+        "body": [
+          "We keep your messages for as long as we need to deal with your request, and for up to 12 months after our last exchange. We may keep them longer if we start doing business together or if the law requires it."
+        ]
+      },
+      {
+        "title": "Cookies and similar storage",
+        "body": [
+          "We only store what the site needs to remember your language, so we don't ask for cookie consent:"
+        ],
+        "list": [
+          "NEXT_LOCALE: a cookie that keeps the site in your language. It is deleted when you close your browser.",
+          "fuentelos:locale-chosen: a note saved in your browser so we don't ask for your language again. It stays until you clear your browser data."
+        ]
+      },
+      {
+        "title": "Your rights",
+        "body": [
+          "You can ask us for a copy of your information, or ask us to correct it, delete it, limit how we use it or transfer it to someone else. You can also object to our using it. Write to us at the email address above and we'll reply within one month. It's free. We don't make automated decisions about you.",
+          "If you're not happy with how we've handled your information, you can complain to your local data protection authority. In Spain, that's the Agencia Española de Protección de Datos:"
+        ],
+        "link": {
+          "label": "www.aepd.es",
+          "href": "https://www.aepd.es"
+        }
+      },
+      {
+        "title": "Children",
+        "body": [
+          "Our drinks are for all ages, but our contact form isn't meant for children. If you're under 14, please ask a parent or guardian to write to us instead."
+        ]
+      },
+      {
+        "title": "Links and changes",
+        "body": [
+          "We link to other sites, such as Instagram, which have their own privacy policies.",
+          "If we change how we handle your information, we'll update this page and the date at the top."
+        ]
+      }
+    ]
   },
   "Metadata": {
     "homeTitle": "Fuentelo's™ | Premium Non-Alcoholic Sparkling Grape Juice",
@@ -104,6 +243,8 @@
     "beveragesTitle": "Beverages | Fuentelo's™ Sparkling Grape Juice",
     "beveragesDescription": "Explore Fuentelo's™ premium non-alcoholic sparkling grape juices: Rosé from Tempranillo grapes and White from Airén grapes. 100% natural, zero added sugars, perfect for celebrations.",
     "blogTitle": "Blog | Fuentelo's™",
-    "blogDescription": "Discover celebration ideas, serving suggestions, Spanish heritage stories, and recipes featuring Fuentelo's™ premium non-alcoholic sparkling grape juice."
+    "blogDescription": "Discover celebration ideas, serving suggestions, Spanish heritage stories, and recipes featuring Fuentelo's™ premium non-alcoholic sparkling grape juice.",
+    "privacyTitle": "Privacy Policy",
+    "privacyDescription": "How Fuentelo's™ collects, uses and protects your personal information."
   }
 }
