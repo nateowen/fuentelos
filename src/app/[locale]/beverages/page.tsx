@@ -22,7 +22,7 @@ export async function generateMetadata({
       },
     },
     openGraph: {
-      title: t("beveragesTitle"),
+      title: `${t("beveragesTitle")} | Fuentelo's`,
       description: t("beveragesDescription"),
       // PNG renders of the SVG labels: link previews don't support SVG.
       images: [`/labels/share/rose_${locale === "es" ? "es" : "en"}.png`, `/labels/share/white_${locale === "es" ? "es" : "en"}.png`],

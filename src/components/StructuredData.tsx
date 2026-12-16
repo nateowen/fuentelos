@@ -5,7 +5,7 @@ export default function StructuredData() {
     "name": "Fuentelo's",
     "url": "https://fuentelos.com",
     "logo": "https://fuentelos.com/labels/share/white_en.png",
-    "description": "Premium non-alcoholic sparkling grape juice made from Spanish Tempranillo and Airén grapes",
+    "description": "Premium non-alcoholic sparkling beverage made from Spanish Tempranillo and Airén grapes",
     "foundingDate": "2025",
     // TODO: add "address" and "contactPoint" once the real business details are in.
     "sameAs": [
@@ -20,8 +20,8 @@ export default function StructuredData() {
           "@type": "Offer",
           "itemOffered": {
             "@type": "Product",
-            "name": "Fuentelo's Rosé Sparkling Grape Juice",
-            "description": "Premium non-alcoholic sparkling grape juice made from Spanish Tempranillo grapes",
+            "name": "Fuentelo's Rosé Sparkling Beverage",
+            "description": "Premium non-alcoholic sparkling beverage made from Spanish Tempranillo grapes",
             "brand": {
               "@type": "Brand",
               "name": "Fuentelo's"
@@ -41,8 +41,8 @@ export default function StructuredData() {
           "@type": "Offer",
           "itemOffered": {
             "@type": "Product",
-            "name": "Fuentelo's White Sparkling Grape Juice",
-            "description": "Premium non-alcoholic sparkling grape juice made from Spanish Airén grapes",
+            "name": "Fuentelo's White Sparkling Beverage",
+            "description": "Premium non-alcoholic sparkling beverage made from Spanish Airén grapes",
             "brand": {
               "@type": "Brand",
               "name": "Fuentelo's"

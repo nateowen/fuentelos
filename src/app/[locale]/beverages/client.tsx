@@ -23,10 +23,9 @@ const whiteNutrition = [
   { label: "Total Fat", value: "0g", dailyValue: "0%" },
   { label: "Cholesterol", value: "0mg", dailyValue: "0%" },
   { label: "Sodium", value: "0mg", dailyValue: "0%" },
-  { label: "Total Carbohydrate", value: "28g", dailyValue: "9%" },
+  { label: "Total Carbohydrate", value: "28g", dailyValue: "10%" },
   { label: " ", value: "Total Sugars 28g", dailyValue: "10%", bold: false },
   { label: "", value: "Includes 0g Added Sugars", dailyValue: "0%", bold: false },
-  { label: "Includes 0g Added Sugars", value: "0%" },
   { label: "Protein", value: "Less than 1g" },
 ];
 
@@ -54,13 +53,13 @@ const whiteNutritionEU: NutritionEU = {
 type FactKey =
   | "factJuice" | "factCarbonateWater" | "factCarbonatedWater" | "factZeroSugars"
   | "factNoColors" | "factNoSweeteners" | "factNoAlcohol"
-  | "factVolume" | "factTempranillo" | "factAiren" | "factNotConcentrate";
+  | "factVolume" | "factTempranillo" | "factAiren" | "factOrigin" | "factNotConcentrate";
 
 type ProductProps = {
   variant: "rose" | "white-grape";
   heading: string;
   label: { src: string; alt: string };
-  blurbs: string[];
+  blurb: string;
   facts: FactKey[];
   nutrition: typeof roseNutrition;
   nutritionEU: NutritionEU;
@@ -77,7 +76,7 @@ const VARIANT = {
  * the text scrolls past on larger screens), and in columns 5–8 the name,
  * description, ingredients list and nutrition panel.
  */
-function Product({ variant, heading, label, blurbs, facts, nutrition, nutritionEU }: ProductProps) {
+function Product({ variant, heading, label, blurb, facts, nutrition, nutritionEU }: ProductProps) {
   const t = useTranslations("Beverages");
   const isSpanish = useLocale() === "es";
   const colors = VARIANT[variant];
@@ -101,11 +100,9 @@ function Product({ variant, heading, label, blurbs, facts, nutrition, nutritionE
       <div className="col-span-4 md:col-start-5 grid grid-cols-subgrid gap-y-10 content-start">
         <Reveal className="col-span-4">
           <h2 className={`font-fisterra leading-[0.85] text-[clamp(3.5rem,8vw,8rem)] ${colors.text}`}>{heading}</h2>
-          <div className="mt-6 flex flex-col gap-4 text-sm md:text-base leading-relaxed text-blue">
-            {blurbs.map((text) => (
-              <p key={text}><BrandText text={text} /></p>
-            ))}
-          </div>
+          <p className="mt-6 text-sm md:text-base leading-relaxed text-blue">
+            <BrandText text={blurb} />
+          </p>
         </Reveal>
 
         <Reveal delay={0.1} className="col-span-4 xl:col-span-2">
@@ -113,7 +110,6 @@ function Product({ variant, heading, label, blurbs, facts, nutrition, nutritionE
             {facts.map((key) => (
               <li key={key} className="py-2.5">{t(key)}</li>
             ))}
-            <li className="py-3 text-2xl">{t("factSparkle")}</li>
           </ul>
         </Reveal>
 
@@ -145,10 +141,10 @@ export default function BeveragesClient() {
         variant="rose"
         heading={t("roseHeading")}
         label={{ src: `/labels/rose_${lang}.svg`, alt: t("roseLabelAlt") }}
-        blurbs={[t("roseBlurb1"), t("roseBlurb2")]}
+        blurb={t("roseBlurb")}
         facts={[
-          "factJuice", "factCarbonateWater", "factZeroSugars", "factNoColors",
-          "factNoSweeteners", "factNoAlcohol", "factVolume", "factTempranillo", "factNotConcentrate",
+          "factTempranillo", "factOrigin", "factVolume", "factNoAlcohol", "factZeroSugars",
+          "factNoSweeteners", "factNoColors", "factNotConcentrate", "factJuice", "factCarbonateWater",
         ]}
         nutrition={roseNutrition}
         nutritionEU={roseNutritionEU}
@@ -158,10 +154,10 @@ export default function BeveragesClient() {
         variant="white-grape"
         heading={t("whiteHeading")}
         label={{ src: `/labels/white_${lang}.svg`, alt: t("whiteLabelAlt") }}
-        blurbs={[t("whiteBlurb1"), t("whiteBlurb2")]}
+        blurb={t("whiteBlurb")}
         facts={[
-          "factJuice", "factCarbonatedWater", "factZeroSugars", "factNoColors",
-          "factNoSweeteners", "factNoAlcohol", "factVolume", "factAiren", "factNotConcentrate",
+          "factAiren", "factOrigin", "factVolume", "factNoAlcohol", "factZeroSugars",
+          "factNoSweeteners", "factNoColors", "factNotConcentrate", "factJuice", "factCarbonatedWater",
         ]}
         nutrition={whiteNutrition}
         nutritionEU={whiteNutritionEU}

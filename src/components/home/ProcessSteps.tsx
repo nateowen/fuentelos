@@ -73,8 +73,8 @@ function Card({ step, index, active }: { step: Step; index: number; active: bool
             reports a cap height shorter than its digits, so the number needs a
             further nudge down (measured: 0.37em) to line up with the rest. */}
         <span className="shrink-0 mt-[0.37em] font-fisterra text-3xl leading-none [text-box:trim-both_cap_alphabetic]">{index + 1}.</span>
-        {/* Scales with screen height so the longer Spanish copy still fits on short laptop screens. */}
-        <p className="text-[clamp(0.8125rem,1.65vh,0.95rem)] leading-snug [@media(max-height:750px)]:leading-tight [text-box:trim-both_cap_alphabetic]">{t(step.body)}</p>
+        {/* Scales with screen height so the copy still fits on short laptop screens. */}
+        <p className="text-[clamp(0.9375rem,min(2.4vh,1.6vw),1.5rem)] leading-snug [text-box:trim-both_cap_alphabetic]">{t(step.body)}</p>
       </motion.div>
 
       {/* Photo (open only) */}

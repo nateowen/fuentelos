@@ -43,6 +43,21 @@ const TEAM = [
     roleKey: "roleBrandDirector",
     headshot: "/headshots/nate.jpg",
   },
+  {
+    name: "Carlos de la Fuente",
+    roleKey: "roleLogistics",
+    headshot: "/headshots/Carlos.png",
+  },
+  {
+    name: "Maria Dolores de la Fuente",
+    roleKey: "roleAdministration",
+    headshot: "/headshots/Mariado.png",
+  },
+  {
+    name: "Victoria Stewart",
+    roleKey: "roleMarketing",
+    headshot: "/headshots/Victoria.png",
+  },
 ] as const;
 
 // The country name is the label above each one, so it isn't repeated in the address.
@@ -61,20 +76,15 @@ const OFFICES = [
   },
 ] as const;
 
+// The values mosaic. Phones use 2 columns; from md up it's 12 columns by 2 rows,
+// with the square brand tile setting the height of the whole block.
 const VALUES = [
-  { title: "valueCelebrationTitle", body: "valueCelebrationBody", color: "rose" },
-  { title: "valueExcellenceTitle", body: "valueExcellenceBody", color: "white-grape" },
-  { title: "valueGritTitle", body: "valueGritBody", color: "green" },
-  { title: "valueTraditionTitle", body: "valueTraditionBody", color: "light-blue" },
+  { titleKey: null, className: "col-span-2 aspect-square md:col-span-5 md:row-span-2 bg-rose" },
+  { titleKey: "valueCelebrationTitle", className: "col-span-2 md:col-span-5 bg-rose" },
+  { titleKey: "valueExcellenceTitle", className: "md:col-span-2 bg-white-grape" },
+  { titleKey: "valueGritTitle", className: "md:col-span-3 bg-white-grape" },
+  { titleKey: "valueTraditionTitle", className: "col-span-2 md:col-span-4 bg-rose" },
 ] as const;
-
-// Spelled out in full so Tailwind can see every class.
-const VALUE_STYLES = {
-  rose: "border-rose text-rose hover:bg-rose",
-  "white-grape": "border-white-grape text-white-grape hover:bg-white-grape",
-  green: "border-green text-green hover:bg-green",
-  "light-blue": "border-light-blue text-light-blue hover:bg-light-blue",
-} as const;
 
 const sectionTitle = "font-fisterra text-blue leading-[0.95] text-[clamp(2.25rem,4.4vw,4.25rem)]";
 
@@ -83,31 +93,29 @@ export default function AboutClient() {
   const tc = useTranslations("Contact");
   return (
     <div className="flex flex-col">
-      {/* Header */}
+      {/* Values */}
       <section className="pt-28 md:pt-40">
-        <div className="site-grid gap-y-6 md:items-baseline-last">
-          <Reveal className="col-span-4 md:col-span-6">
-            <h1 className="font-fisterra text-blue leading-[0.88] text-[clamp(2.75rem,6.2vw,6.25rem)]">
+        <div className="site-grid gap-y-8 md:gap-y-16">
+          <Reveal className="col-span-full">
+            <h1 className="font-fisterra text-blue text-right leading-[0.88] text-[clamp(2.75rem,6.9vw,7rem)]">
               {t("title")}
             </h1>
           </Reveal>
-          <Reveal delay={0.15} className="col-span-4 md:col-span-2">
-            <p className="text-sm leading-snug text-light-blue md:text-right">{t("intro")}</p>
+          <Reveal delay={0.15} className="col-span-4 lg:col-span-3">
+            <p className="max-w-[27rem] text-sm md:text-base leading-snug text-light-blue">{t("intro")}</p>
           </Reveal>
         </div>
 
-        {/* Values: one per two columns */}
-        <div className="site-grid mt-12 md:mt-20 gap-y-4">
-          {VALUES.map((value, i) => (
-            <Reveal key={value.title} delay={i * 0.08} className="col-span-4 md:col-span-4 lg:col-span-2 h-full">
-              <div
-                className={`h-full min-h-64 border-2 p-5 flex flex-col justify-between gap-8 transition-colors duration-500 hover:text-neutral ${VALUE_STYLES[value.color]}`}
-              >
-                <p className="text-sm leading-snug">{t(value.body)}</p>
-                <h3 className="font-fisterra text-3xl md:text-4xl leading-none text-right">
-                  {t(value.title)}
-                </h3>
-              </div>
+        <div className="mt-8 md:mt-10 px-(--margin) grid grid-cols-2 md:grid-cols-12 md:grid-rows-2 gap-(--gutter)">
+          {VALUES.map(({ titleKey, className }, i) => (
+            <Reveal
+              key={titleKey ?? "brand"}
+              delay={i * 0.08}
+              className={`min-h-44 md:min-h-0 p-3 md:max-lg:p-2 flex items-end justify-end ${className}`}
+            >
+              <h2 className="font-fisterra text-neutral text-right leading-none text-2xl md:text-base lg:text-[clamp(1.375rem,2.3vw,2.75rem)]">
+                {titleKey ? t(titleKey) : "Fuentelo’s"}
+              </h2>
             </Reveal>
           ))}
         </div>
@@ -120,19 +128,25 @@ export default function AboutClient() {
           alt={t("legacyImageAlt")}
           imageClassName="object-cover object-top"
         />
-        <div className="site-grid mt-10 md:mt-16 gap-y-6">
-          <Reveal className="col-span-4">
-            <h2 className={sectionTitle}>{t("legacyTitle")}</h2>
+        {/* The standard section title size, set on two lines (a touch smaller on narrow
+            phones so the Spanish fits). From md up the story is pulled up by one line
+            height, so it starts beside the second line and hangs below it. */}
+        <div className="site-grid mt-10 md:mt-16 gap-y-6 md:gap-y-0 [--legacy-size:min(2.25rem,9.2vw)] md:[--legacy-size:clamp(2.25rem,4.4vw,4.25rem)]">
+          <Reveal className="col-span-full">
+            <h2 className="font-fisterra text-blue leading-[0.95] text-(length:--legacy-size)">
+              {t("legacyTitle")
+                .split("|")
+                .map((line) => (
+                  <span key={line} className="block">{line} </span>
+                ))}
+            </h2>
           </Reveal>
-          <Reveal delay={0.15} className="col-span-4 flex flex-col gap-4 text-sm md:text-base leading-relaxed text-light-blue">
-            <p>{t("legacyP1")}</p>
-            <p>
-              {t("legacyP2Pre")}
-              <em>{t("legacyP2Mosto")}</em>
-              {t("legacyP2Post")}
-            </p>
-            <p>{t("legacyP3")}</p>
-            <p><BrandText text={t("legacyP4")} /></p>
+          <Reveal
+            delay={0.15}
+            className="col-span-4 md:col-start-6 md:col-span-3 md:mt-[calc(var(--legacy-size)*-0.95)] flex flex-col gap-4 text-sm md:text-base leading-relaxed text-light-blue"
+          >
+            <p>{t.rich("legacyP1", { em: (chunks) => <em>{chunks}</em> })}</p>
+            <p><BrandText text={t("legacyP2")} /></p>
           </Reveal>
         </div>
       </section>
@@ -162,27 +176,33 @@ export default function AboutClient() {
         </div>
       </section>
 
-      {/* Team: four across on desktop, two on phones */}
+      {/* Team: a compact list on phones; from md up, small portraits five across beside the title */}
       <section className="pt-24 md:pt-40">
-        <div className="site-grid gap-y-10 md:gap-y-14">
-          <Reveal className="col-span-full">
+        <div className="site-grid gap-y-8">
+          <Reveal className="col-span-full lg:col-span-3">
             <h2 className={sectionTitle}>{t("teamTitle")}</h2>
           </Reveal>
-          {TEAM.map((member, i) => (
-            <Reveal key={member.name} delay={(i % 4) * 0.08} className="col-span-2">
-              <div className="relative aspect-[4/5] overflow-hidden">
-                <Image
-                  src={member.headshot}
-                  alt={member.name}
-                  fill
-                  sizes="(min-width: 768px) 25vw, 50vw"
-                  className="object-cover object-top"
-                />
-              </div>
-              <h3 className="mt-3 text-sm md:text-base uppercase tracking-wide text-blue">{member.name}</h3>
-              <p className="text-xs md:text-sm text-light-blue">{t(member.roleKey)}</p>
-            </Reveal>
-          ))}
+          <ul className="col-span-full lg:col-span-5 grid gap-x-(--gutter) gap-y-4 md:grid-cols-5 md:gap-y-8">
+            {TEAM.map((member, i) => (
+              <li key={member.name}>
+                <Reveal delay={(i % 5) * 0.06} className="flex items-center gap-4 md:block">
+                  <div className="relative w-14 shrink-0 aspect-square md:w-full md:aspect-[4/5] overflow-hidden">
+                    <Image
+                      src={member.headshot}
+                      alt={member.name}
+                      fill
+                      sizes="(min-width: 1024px) 13vw, (min-width: 768px) 20vw, 56px"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                  <div className="md:mt-2">
+                    <h3 className="text-sm md:text-xs uppercase tracking-wide leading-snug text-blue">{member.name}</h3>
+                    <p className="text-xs leading-snug text-light-blue">{t(member.roleKey)}</p>
+                  </div>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

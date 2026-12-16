@@ -13,7 +13,7 @@ export async function generateMetadata({
     title: t("blogTitle"),
     description: t("blogDescription"),
     openGraph: {
-      title: t("blogTitle"),
+      title: `${t("blogTitle")} | Fuentelo's`,
       description: t("blogDescription"),
     },
   };
@@ -22,11 +22,11 @@ export async function generateMetadata({
 const blogPosts = [
   {
     id: 1,
-    title: "5 Perfect Occasions for Fuentelo's Sparkling Grape Juice",
-    excerpt: "From intimate gatherings to grand celebrations, discover the perfect moments to uncork Fuentelo's™ premium non-alcoholic sparkling grape juice.",
+    title: "5 Perfect Occasions for Fuentelo's Sparkling Beverages",
+    excerpt: "From intimate gatherings to grand celebrations, discover the perfect moments to uncork Fuentelo's™ premium non-alcoholic sparkling beverages.",
     date: "2024-01-15",
     category: "Celebrations",
-    slug: "perfect-occasions-sparkling-grape-juice"
+    slug: "perfect-occasions-sparkling-beverages"
   },
   {
     id: 2,
@@ -39,7 +39,7 @@ const blogPosts = [
   {
     id: 3,
     title: "Serving Suggestions: Elevate Your Next Gathering",
-    excerpt: "Creative ways to serve and present Fuentelo's™ sparkling grape juice for an unforgettable celebration experience.",
+    excerpt: "Creative ways to serve and present Fuentelo's™ sparkling beverages for an unforgettable celebration experience.",
     date: "2024-01-05",
     category: "Serving",
     slug: "serving-suggestions-elevate-gathering"
