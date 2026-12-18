@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 
 const STEPS = [
   { title: "harvestTitle", body: "harvestBody", icon: "/icons/Pruning Shears.svg", color: "#74AA7D", image: "/images/familia_delafuente.jpg" },
-  { title: "juiceTitle", body: "juiceBody", icon: "/icons/AirenGrapes.svg", color: "#FEBE48", image: "/images/pressing-grapes.jpg" },
+  { title: "juiceTitle", body: "juiceBody", icon: "/icons/AirenGrapes.svg", color: "#FEBE48", image: "/images/pressing-grapes.png" },
   { title: "carbonateTitle", body: "carbonateBody", icon: "/icons/RoseBottle.svg", color: "#EC5756", image: "/images/bottles.jpg" },
 ] as const;
 
@@ -28,6 +28,13 @@ const ICON_ON_FILL = "brightness(0) invert(95%) sepia(6%) saturate(400%) hue-rot
 // Same filter chain as above but with no visible effect, so the two can tween.
 const ICON_NATIVE = "brightness(1) invert(0%) sepia(0%) saturate(100%) hue-rotate(0deg)";
 
+// The height the three cards share: the screen, less the heading, the shown
+// navigation bar (~6rem), the gaps and the bottom padding. The open card takes
+// 1.75x an even third (7/12) and the two closed cards split the rest (5/24 each).
+const CARDS_H = "max(30rem, 100svh - 21rem)";
+const OPEN_H = `calc((${CARDS_H}) * 7 / 12)`;
+const CLOSED_H = `calc((${CARDS_H}) * 5 / 24)`;
+
 type Step = (typeof STEPS)[number];
 
 function Heading() {
@@ -41,7 +48,7 @@ function Heading() {
 
 function Card({ step, index, active }: { step: Step; index: number; active: boolean }) {
   const t = useTranslations("Home");
-  const fade = { duration: 0.5, delay: active ? 0.35 : 0, ease };
+  const fade = { duration: 0.5, delay: active ? 0.45 : 0, ease };
 
   return (
     <div className="relative h-full min-h-0">
@@ -56,31 +63,26 @@ function Card({ step, index, active }: { step: Step; index: number; active: bool
         }}
       />
 
-      {/* Number + copy side by side at the top (open only). Keeping them on one
-          row leaves the full card height for the copy, which matters for the
-          longer Spanish text. */}
+      {/* Number at the top left, copy at the bottom left (open only). */}
       <motion.div
         data-process-copy
-        className="absolute inset-y-0 left-0 p-4 xl:p-5 flex items-start gap-4 xl:gap-5 text-neutral overflow-hidden"
+        className="absolute inset-y-0 left-0 p-4 xl:p-5 flex flex-col justify-between text-neutral overflow-hidden"
         style={{ width: COLS_1_4 }}
         initial={false}
         animate={{ opacity: active ? 1 : 0, x: active ? 0 : -16 }}
         transition={fade}
         aria-hidden={!active}
       >
-        {/* text-box trim removes the space above the capitals, so the number, the
-            first line of copy and the photo all start on the same line. Fisterra
-            reports a cap height shorter than its digits, so the number needs a
-            further nudge down (measured: 0.37em) to line up with the rest. */}
-        <span className="shrink-0 mt-[0.37em] font-fisterra text-3xl leading-none [text-box:trim-both_cap_alphabetic]">{index + 1}.</span>
-        {/* Scales with screen height so the copy still fits on short laptop screens. */}
-        <p className="text-[clamp(0.9375rem,min(2.4vh,1.6vw),1.5rem)] leading-snug [text-box:trim-both_cap_alphabetic]">{t(step.body)}</p>
+        <span className="font-fisterra text-3xl leading-none">{index + 1}.</span>
+        <p className="max-w-[34rem] text-[clamp(0.9375rem,1.1vw,1.25rem)] leading-snug [text-box:trim-both_cap_alphabetic]">
+          {t(step.body)}
+        </p>
       </motion.div>
 
       {/* Photo (open only) */}
       <motion.div
-        className="absolute top-4 bottom-4 xl:top-5 xl:bottom-5 overflow-hidden"
-        style={{ left: COL_5, width: COLS_5_6 }}
+        className="absolute top-4 xl:top-5 h-[calc(100%-2rem)] xl:h-[calc(100%-2.5rem)] aspect-square overflow-hidden"
+        style={{ left: COL_5, maxWidth: COLS_5_6 }}
         initial={false}
         animate={{ opacity: active ? 1 : 0, scale: active ? 1 : 0.94 }}
         transition={fade}
@@ -125,7 +127,14 @@ function PinnedSteps() {
       {/* Extra bottom padding keeps the last card clear of the floating language button. */}
       <div className="pinned-frame flex flex-col pb-20 px-(--margin)">
         <Heading />
-        <div className="flex-1 min-h-0 mt-10 [@media(max-height:850px)]:mt-6 [@media(max-height:750px)]:mt-4 grid grid-rows-[repeat(3,minmax(0,22rem))] gap-y-6 [@media(max-height:750px)]:gap-y-3 content-start">
+        {/* Card height comes from the screen height alone, never from the space
+            left in the frame, so the cards keep their size when the navigation
+            bar slides in and pushes the heading down. CARDS_H budgets for the bar
+            being shown. */}
+        <div
+          className="mt-10 grid gap-y-6 transition-[grid-template-rows] duration-900 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          style={{ gridTemplateRows: STEPS.map((_, i) => (i === active ? OPEN_H : CLOSED_H)).join(" ") }}
+        >
           {STEPS.map((step, i) => (
             <Card key={step.title} step={step} index={i} active={i === active} />
           ))}
